@@ -1,0 +1,1860 @@
+{
+  "benchmark_date": "2026-12-03",
+  "benchmark_timezone": "America/Los_Angeles",
+  "source_commit": "608d8b8b892c5147345db9fe1b2863ebb55ad83c",
+  "benchmark_sha256": "fcbf63b413aebd3747c64d7a6adf51c5c9b78952bf4402cef938960c6d6f6e48",
+  "providers": {
+    "tensorlake": {
+      "environment": {
+        "label": "Tensorlake",
+        "runtime": "Cloud Hypervisor VM",
+        "vcpus": 2,
+        "requested_memory_mb": 4096,
+        "guest_memory_mib": 3901.4,
+        "python_version": "3.12.3",
+        "sqlite_version": "3.45.1",
+        "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+        "kernel": "7.0.7",
+        "guest_user": "tl-user",
+        "database_path": "/home/tl-user/sqlite-bench/bench.db",
+        "filesystem": "ext4"
+      },
+      "started_at": "2026-12-04T06:40:26.619490+00:00",
+      "finished_at": "2026-12-04T06:41:13.156119+00:00",
+      "client_versions": {
+        "modal": "1.7.0",
+        "e2b": "2.67.1",
+        "daytona": "2.8.0"
+      },
+      "cleanup_confirmed": true,
+      "home_mount": {
+        "target": "/",
+        "source": "/dev/vda",
+        "fstype": "ext4",
+        "options": "rw,relatime,discard,noinit_itable,errors=remount-ro"
+      },
+      "storage_probe": {
+        "bytes_written": 16777216,
+        "fsync": true,
+        "block_device_deltas": {
+          "vda": {
+            "major": 254,
+            "minor": 0,
+            "writes_completed": 6,
+            "sectors_written": 33224
+          }
+        }
+      },
+      "suites": {
+        "home": {
+          "default": {
+            "iterations": 3,
+            "sequential_inserts": {
+              "mean": 0.0492,
+              "stddev": 0.0005,
+              "min": 0.0488,
+              "max": 0.0497
+            },
+            "batch_inserts": {
+              "mean": 0.2523,
+              "stddev": 0.0109,
+              "min": 0.2407,
+              "max": 0.2623
+            },
+            "select_count": {
+              "mean": 0.0001,
+              "stddev": 0.0001,
+              "min": 0.0,
+              "max": 0.0001
+            },
+            "range_queries": {
+              "mean": 0.1095,
+              "stddev": 0.0163,
+              "min": 0.0907,
+              "max": 0.119
+            },
+            "like_queries": {
+              "mean": 0.8337,
+              "stddev": 0.0025,
+              "min": 0.8318,
+              "max": 0.8365
+            },
+            "updates": {
+              "mean": 0.0115,
+              "stddev": 0.0001,
+              "min": 0.0114,
+              "max": 0.0116
+            },
+            "deletes": {
+              "mean": 0.0044,
+              "stddev": 0.0001,
+              "min": 0.0043,
+              "max": 0.0045
+            },
+            "transaction_inserts": {
+              "mean": 0.0267,
+              "stddev": 0.0002,
+              "min": 0.0265,
+              "max": 0.0269
+            },
+            "aggregates": {
+              "mean": 0.0139,
+              "stddev": 0.0004,
+              "min": 0.0134,
+              "max": 0.0142
+            },
+            "join_query": {
+              "mean": 0.0013,
+              "stddev": 0.0001,
+              "min": 0.0012,
+              "max": 0.0013
+            },
+            "concurrent_reads_wall": {
+              "mean": 0.8797,
+              "stddev": 0.0689,
+              "min": 0.8076,
+              "max": 0.9449
+            },
+            "db_size_mb": {
+              "mean": 8.68,
+              "stddev": 0.0,
+              "min": 8.68,
+              "max": 8.68
+            },
+            "total_time": {
+              "mean": 2.1822,
+              "stddev": 0.0808,
+              "min": 2.0999,
+              "max": 2.2615
+            },
+            "row_count": 60000,
+            "all_runs": [
+              {
+                "sequential_inserts": 0.0488,
+                "batch_inserts": 0.2623,
+                "select_count": 0.0001,
+                "row_count": 60000,
+                "range_queries": 0.0907,
+                "like_queries": 0.8328,
+                "updates": 0.0114,
+                "deletes": 0.0043,
+                "transaction_inserts": 0.0265,
+                "aggregates": 0.0142,
+                "join_query": 0.0012,
+                "concurrent_reads_wall": 0.8076,
+                "concurrent_reads_total_queries": 2000,
+                "db_size_mb": 8.68,
+                "total_time": 2.0999
+              },
+              {
+                "sequential_inserts": 0.049,
+                "batch_inserts": 0.2538,
+                "select_count": 0.0001,
+                "row_count": 60000,
+                "range_queries": 0.1189,
+                "like_queries": 0.8365,
+                "updates": 0.0116,
+                "deletes": 0.0045,
+                "transaction_inserts": 0.0269,
+                "aggregates": 0.014,
+                "join_query": 0.0013,
+                "concurrent_reads_wall": 0.9449,
+                "concurrent_reads_total_queries": 2000,
+                "db_size_mb": 8.68,
+                "total_time": 2.2615
+              },
+              {
+                "sequential_inserts": 0.0497,
+                "batch_inserts": 0.2407,
+                "select_count": 0.0,
+                "row_count": 60000,
+                "range_queries": 0.119,
+                "like_queries": 0.8318,
+                "updates": 0.0116,
+                "deletes": 0.0045,
+                "transaction_inserts": 0.0268,
+                "aggregates": 0.0134,
+                "join_query": 0.0013,
+                "concurrent_reads_wall": 0.8865,
+                "concurrent_reads_total_queries": 2000,
+                "db_size_mb": 8.68,
+                "total_time": 2.1853
+              }
+            ],
+            "mode": "default",
+            "mode_label": "Default (WAL, small dataset)",
+            "sqlite_version": "3.45.1",
+            "python_version": "3.12.3"
+          },
+          "fsync": {
+            "iterations": 3,
+            "sequential_inserts": {
+              "mean": 0.0255,
+              "stddev": 0.0002,
+              "min": 0.0252,
+              "max": 0.0256
+            },
+            "batch_inserts": {
+              "mean": 0.0919,
+              "stddev": 0.0007,
+              "min": 0.0912,
+              "max": 0.0926
+            },
+            "select_count": {
+              "mean": 0.0,
+              "stddev": 0.0001,
+              "min": 0.0,
+              "max": 0.0001
+            },
+            "range_queries": {
+              "mean": 0.0464,
+              "stddev": 0.0032,
+              "min": 0.0427,
+              "max": 0.0484
+            },
+            "like_queries": {
+              "mean": 0.139,
+              "stddev": 0.0014,
+              "min": 0.1376,
+              "max": 0.1404
+            },
+            "updates": {
+              "mean": 0.006,
+              "stddev": 0.0001,
+              "min": 0.006,
+              "max": 0.0061
+            },
+            "deletes": {
+              "mean": 0.0041,
+              "stddev": 0.0001,
+              "min": 0.004,
+              "max": 0.0042
+            },
+            "transaction_inserts": {
+              "mean": 0.023,
+              "stddev": 0.0002,
+              "min": 0.0228,
+              "max": 0.0231
+            },
+            "aggregates": {
+              "mean": 0.0064,
+              "stddev": 0.0002,
+              "min": 0.0062,
+              "max": 0.0065
+            },
+            "join_query": {
+              "mean": 0.0014,
+              "stddev": 0.0,
+              "min": 0.0014,
+              "max": 0.0014
+            },
+            "concurrent_reads_wall": {
+              "mean": 0.827,
+              "stddev": 0.0645,
+              "min": 0.7532,
+              "max": 0.8723
+            },
+            "db_size_mb": {
+              "mean": 4.05,
+              "stddev": 0.0,
+              "min": 4.05,
+              "max": 4.05
+            },
+            "total_time": {
+              "mean": 1.1706,
+              "stddev": 0.0642,
+              "min": 1.0979,
+              "max": 1.2196
+            },
+            "row_count": 25000,
+            "all_runs": [
+              {
+                "sequential_inserts": 0.0252,
+                "batch_inserts": 0.0926,
+                "select_count": 0.0,
+                "row_count": 25000,
+                "range_queries": 0.0427,
+                "like_queries": 0.1376,
+                "updates": 0.006,
+                "deletes": 0.004,
+                "transaction_inserts": 0.0228,
+                "aggregates": 0.0065,
+                "join_query": 0.0014,
+                "concurrent_reads_wall": 0.8555,
+                "concurrent_reads_total_queries": 2000,
+                "db_size_mb": 4.05,
+                "total_time": 1.1943
+              },
+              {
+                "sequential_inserts": 0.0256,
+                "batch_inserts": 0.0918,
+                "select_count": 0.0001,
+                "row_count": 25000,
+                "range_queries": 0.0484,
+                "like_queries": 0.1404,
+                "updates": 0.0061,
+                "deletes": 0.004,
+                "transaction_inserts": 0.0231,
+                "aggregates": 0.0064,
+                "join_query": 0.0014,
+                "concurrent_reads_wall": 0.8723,
+                "concurrent_reads_total_queries": 2000,
+                "db_size_mb": 4.05,
+                "total_time": 1.2196
+              },
+              {
+                "sequential_inserts": 0.0256,
+                "batch_inserts": 0.0912,
+                "select_count": 0.0,
+                "row_count": 25000,
+                "range_queries": 0.048,
+                "like_queries": 0.1391,
+                "updates": 0.006,
+                "deletes": 0.0042,
+                "transaction_inserts": 0.023,
+                "aggregates": 0.0062,
+                "join_query": 0.0014,
+                "concurrent_reads_wall": 0.7532,
+                "concurrent_reads_total_queries": 2000,
+                "db_size_mb": 4.05,
+                "total_time": 1.0979
+              }
+            ],
+            "mode": "fsync",
+            "mode_label": "Fsync stress (synchronous=FULL, no WAL)",
+            "sqlite_version": "3.45.1",
+            "python_version": "3.12.3"
+          },
+          "large": {
+            "iterations": 3,
+            "sequential_inserts": {
+              "mean": 0.2598,
+              "stddev": 0.0002,
+              "min": 0.2596,
+              "max": 0.26
+            },
+            "batch_inserts": {
+              "mean": 1.0357,
+              "stddev": 0.0282,
+              "min": 1.008,
+              "max": 1.0644
+            },
+            "select_count": {
+              "mean": 0.0001,
+              "stddev": 0.0,
+              "min": 0.0001,
+              "max": 0.0001
+            },
+            "range_queries": {
+              "mean": 0.3118,
+              "stddev": 0.0191,
+              "min": 0.2898,
+              "max": 0.3233
+            },
+            "like_queries": {
+              "mean": 6.5486,
+              "stddev": 0.0041,
+              "min": 6.5439,
+              "max": 6.5511
+            },
+            "updates": {
+              "mean": 0.0401,
+              "stddev": 0.0006,
+              "min": 0.0395,
+              "max": 0.0406
+            },
+            "deletes": {
+              "mean": 0.0355,
+              "stddev": 0.0005,
+              "min": 0.035,
+              "max": 0.0359
+            },
+            "transaction_inserts": {
+              "mean": 0.0564,
+              "stddev": 0.0004,
+              "min": 0.0559,
+              "max": 0.0567
+            },
+            "aggregates": {
+              "mean": 0.0663,
+              "stddev": 0.0008,
+              "min": 0.0653,
+              "max": 0.0668
+            },
+            "join_query": {
+              "mean": 0.0019,
+              "stddev": 0.0001,
+              "min": 0.0018,
+              "max": 0.002
+            },
+            "concurrent_reads_wall": {
+              "mean": 1.035,
+              "stddev": 0.0636,
+              "min": 0.995,
+              "max": 1.1084
+            },
+            "db_size_mb": {
+              "mean": 34.85,
+              "stddev": 0.0,
+              "min": 34.85,
+              "max": 34.85
+            },
+            "total_time": {
+              "mean": 9.3912,
+              "stddev": 0.0713,
+              "min": 9.3359,
+              "max": 9.4716
+            },
+            "row_count": 250000,
+            "all_runs": [
+              {
+                "sequential_inserts": 0.26,
+                "batch_inserts": 1.0644,
+                "select_count": 0.0001,
+                "row_count": 250000,
+                "range_queries": 0.2898,
+                "like_queries": 6.5511,
+                "updates": 0.0395,
+                "deletes": 0.035,
+                "transaction_inserts": 0.0559,
+                "aggregates": 0.0667,
+                "join_query": 0.0018,
+                "concurrent_reads_wall": 1.0017,
+                "concurrent_reads_total_queries": 2000,
+                "db_size_mb": 34.85,
+                "total_time": 9.366
+              },
+              {
+                "sequential_inserts": 0.2598,
+                "batch_inserts": 1.0346,
+                "select_count": 0.0001,
+                "row_count": 250000,
+                "range_queries": 0.3233,
+                "like_queries": 6.5439,
+                "updates": 0.0401,
+                "deletes": 0.0359,
+                "transaction_inserts": 0.0567,
+                "aggregates": 0.0668,
+                "join_query": 0.002,
+                "concurrent_reads_wall": 1.1084,
+                "concurrent_reads_total_queries": 2000,
+                "db_size_mb": 34.85,
+                "total_time": 9.4716
+              },
+              {
+                "sequential_inserts": 0.2596,
+                "batch_inserts": 1.008,
+                "select_count": 0.0001,
+                "row_count": 250000,
+                "range_queries": 0.3224,
+                "like_queries": 6.5508,
+                "updates": 0.0406,
+                "deletes": 0.0357,
+                "transaction_inserts": 0.0565,
+                "aggregates": 0.0653,
+                "join_query": 0.0019,
+                "concurrent_reads_wall": 0.995,
+                "concurrent_reads_total_queries": 2000,
+                "db_size_mb": 34.85,
+                "total_time": 9.3359
+              }
+            ],
+            "mode": "large",
+            "mode_label": "Large dataset (WAL, exceeds cache)",
+            "sqlite_version": "3.45.1",
+            "python_version": "3.12.3"
+          }
+        }
+      }
+    },
+    "modal": {
+      "environment": {
+        "label": "Modal VM",
+        "runtime": "Modal VM (runtime=vm)",
+        "vcpus": 2,
+        "requested_memory_mb": 4096,
+        "guest_memory_mib": 3924.0,
+        "python_version": "3.13.18",
+        "sqlite_version": "3.46.1",
+        "cpu_model": "AMD EPYC 9655P 96-Core Processor",
+        "kernel": "7.3.4",
+        "guest_user": "root",
+        "database_path": "/root/sqlite-bench/bench.db",
+        "filesystem": "ext4"
+      },
+      "started_at": "2026-12-04T06:40:27.776435+00:00",
+      "finished_at": "2026-12-04T06:41:15.346156+00:00",
+      "client_versions": {
+        "modal": "1.7.0",
+        "e2b": "2.67.1",
+        "daytona": "2.8.0"
+      },
+      "cleanup_confirmed": true,
+      "home_mount": {
+        "target": "/",
+        "source": "/dev/vda",
+        "fstype": "ext4",
+        "options": "rw,noatime,discard,prjquota"
+      },
+      "storage_probe": {
+        "bytes_written": 16777216,
+        "fsync": true,
+        "block_device_deltas": {
+          "vda": {
+            "major": 254,
+            "minor": 0,
+            "writes_completed": 6,
+            "sectors_written": 32912
+          }
+        }
+      },
+      "suites": {
+        "home": {
+          "default": {
+            "iterations": 3,
+            "sequential_inserts": {
+              "mean": 0.0446,
+              "stddev": 0.0012,
+              "min": 0.0436,
+              "max": 0.0459
+            },
+            "batch_inserts": {
+              "mean": 0.2363,
+              "stddev": 0.0036,
+              "min": 0.2322,
+              "max": 0.239
+            },
+            "select_count": {
+              "mean": 0.0001,
+              "stddev": 0.0001,
+              "min": 0.0001,
+              "max": 0.0002
+            },
+            "range_queries": {
+              "mean": 0.0868,
+              "stddev": 0.0112,
+              "min": 0.0738,
+              "max": 0.0935
+            },
+            "like_queries": {
+              "mean": 0.8162,
+              "stddev": 0.0038,
+              "min": 0.8122,
+              "max": 0.8198
+            },
+            "updates": {
+              "mean": 0.0115,
+              "stddev": 0.0005,
+              "min": 0.0111,
+              "max": 0.012
+            },
+            "deletes": {
+              "mean": 0.0048,
+              "stddev": 0.0002,
+              "min": 0.0047,
+              "max": 0.005
+            },
+            "transaction_inserts": {
+              "mean": 0.0256,
+              "stddev": 0.0009,
+              "min": 0.0246,
+              "max": 0.0264
+            },
+            "aggregates": {
+              "mean": 0.0116,
+              "stddev": 0.0006,
+              "min": 0.0109,
+              "max": 0.012
+            },
+            "join_query": {
+              "mean": 0.0014,
+              "stddev": 0.0002,
+              "min": 0.0012,
+              "max": 0.0016
+            },
+            "concurrent_reads_wall": {
+              "mean": 1.5903,
+              "stddev": 0.1329,
+              "min": 1.437,
+              "max": 1.6718
+            },
+            "db_size_mb": {
+              "mean": 8.68,
+              "stddev": 0.0,
+              "min": 8.68,
+              "max": 8.68
+            },
+            "total_time": {
+              "mean": 2.8293,
+              "stddev": 0.1492,
+              "min": 2.657,
+              "max": 2.9159
+            },
+            "row_count": 60000,
+            "all_runs": [
+              {
+                "sequential_inserts": 0.0436,
+                "batch_inserts": 0.2322,
+                "select_count": 0.0001,
+                "row_count": 60000,
+                "range_queries": 0.0738,
+                "like_queries": 0.8167,
+                "updates": 0.0111,
+                "deletes": 0.0047,
+                "transaction_inserts": 0.0246,
+                "aggregates": 0.0118,
+                "join_query": 0.0014,
+                "concurrent_reads_wall": 1.437,
+                "concurrent_reads_total_queries": 2000,
+                "db_size_mb": 8.68,
+                "total_time": 2.657
+              },
+              {
+                "sequential_inserts": 0.0442,
+                "batch_inserts": 0.239,
+                "select_count": 0.0002,
+                "row_count": 60000,
+                "range_queries": 0.0935,
+                "like_queries": 0.8198,
+                "updates": 0.012,
+                "deletes": 0.005,
+                "transaction_inserts": 0.0264,
+                "aggregates": 0.012,
+                "join_query": 0.0016,
+                "concurrent_reads_wall": 1.6622,
+                "concurrent_reads_total_queries": 2000,
+                "db_size_mb": 8.68,
+                "total_time": 2.9159
+              },
+              {
+                "sequential_inserts": 0.0459,
+                "batch_inserts": 0.2376,
+                "select_count": 0.0001,
+                "row_count": 60000,
+                "range_queries": 0.093,
+                "like_queries": 0.8122,
+                "updates": 0.0115,
+                "deletes": 0.0048,
+                "transaction_inserts": 0.0259,
+                "aggregates": 0.0109,
+                "join_query": 0.0012,
+                "concurrent_reads_wall": 1.6718,
+                "concurrent_reads_total_queries": 2000,
+                "db_size_mb": 8.68,
+                "total_time": 2.9149
+              }
+            ],
+            "mode": "default",
+            "mode_label": "Default (WAL, small dataset)",
+            "sqlite_version": "3.46.1",
+            "python_version": "3.13.18"
+          },
+          "fsync": {
+            "iterations": 3,
+            "sequential_inserts": {
+              "mean": 0.0226,
+              "stddev": 0.0002,
+              "min": 0.0224,
+              "max": 0.0227
+            },
+            "batch_inserts": {
+              "mean": 0.0864,
+              "stddev": 0.0015,
+              "min": 0.0848,
+              "max": 0.0878
+            },
+            "select_count": {
+              "mean": 0.0,
+              "stddev": 0.0,
+              "min": 0.0,
+              "max": 0.0
+            },
+            "range_queries": {
+              "mean": 0.0446,
+              "stddev": 0.0048,
+              "min": 0.0391,
+              "max": 0.0478
+            },
+            "like_queries": {
+              "mean": 0.1302,
+              "stddev": 0.0031,
+              "min": 0.1279,
+              "max": 0.1337
+            },
+            "updates": {
+              "mean": 0.0064,
+              "stddev": 0.0001,
+              "min": 0.0063,
+              "max": 0.0065
+            },
+            "deletes": {
+              "mean": 0.0049,
+              "stddev": 0.0,
+              "min": 0.0049,
+              "max": 0.0049
+            },
+            "transaction_inserts": {
+              "mean": 0.0211,
+              "stddev": 0.0001,
+              "min": 0.021,
+              "max": 0.0212
+            },
+            "aggregates": {
+              "mean": 0.0056,
+              "stddev": 0.0004,
+              "min": 0.0053,
+              "max": 0.006
+            },
+            "join_query": {
+              "mean": 0.0014,
+              "stddev": 0.0003,
+              "min": 0.0012,
+              "max": 0.0017
+            },
+            "concurrent_reads_wall": {
+              "mean": 1.1466,
+              "stddev": 0.0818,
+              "min": 1.0532,
+              "max": 1.2056
+            },
+            "db_size_mb": {
+              "mean": 4.05,
+              "stddev": 0.0,
+              "min": 4.05,
+              "max": 4.05
+            },
+            "total_time": {
+              "mean": 1.4697,
+              "stddev": 0.0789,
+              "min": 1.3806,
+              "max": 1.5309
+            },
+            "row_count": 25000,
+            "all_runs": [
+              {
+                "sequential_inserts": 0.0224,
+                "batch_inserts": 0.0878,
+                "select_count": 0.0,
+                "row_count": 25000,
+                "range_queries": 0.0391,
+                "like_queries": 0.1279,
+                "updates": 0.0063,
+                "deletes": 0.0049,
+                "transaction_inserts": 0.021,
+                "aggregates": 0.006,
+                "join_query": 0.0012,
+                "concurrent_reads_wall": 1.1809,
+                "concurrent_reads_total_queries": 2000,
+                "db_size_mb": 4.05,
+                "total_time": 1.4975
+              },
+              {
+                "sequential_inserts": 0.0226,
+                "batch_inserts": 0.0866,
+                "select_count": 0.0,
+                "row_count": 25000,
+                "range_queries": 0.0478,
+                "like_queries": 0.1289,
+                "updates": 0.0063,
+                "deletes": 0.0049,
+                "transaction_inserts": 0.0212,
+                "aggregates": 0.0056,
+                "join_query": 0.0014,
+                "concurrent_reads_wall": 1.2056,
+                "concurrent_reads_total_queries": 2000,
+                "db_size_mb": 4.05,
+                "total_time": 1.5309
+              },
+              {
+                "sequential_inserts": 0.0227,
+                "batch_inserts": 0.0848,
+                "select_count": 0.0,
+                "row_count": 25000,
+                "range_queries": 0.0468,
+                "like_queries": 0.1337,
+                "updates": 0.0065,
+                "deletes": 0.0049,
+                "transaction_inserts": 0.021,
+                "aggregates": 0.0053,
+                "join_query": 0.0017,
+                "concurrent_reads_wall": 1.0532,
+                "concurrent_reads_total_queries": 2000,
+                "db_size_mb": 4.05,
+                "total_time": 1.3806
+              }
+            ],
+            "mode": "fsync",
+            "mode_label": "Fsync stress (synchronous=FULL, no WAL)",
+            "sqlite_version": "3.46.1",
+            "python_version": "3.13.18"
+          },
+          "large": {
+            "iterations": 3,
+            "sequential_inserts": {
+              "mean": 0.2399,
+              "stddev": 0.0024,
+              "min": 0.2382,
+              "max": 0.2426
+            },
+            "batch_inserts": {
+              "mean": 0.9524,
+              "stddev": 0.0064,
+              "min": 0.9481,
+              "max": 0.9598
+            },
+            "select_count": {
+              "mean": 0.0003,
+              "stddev": 0.0,
+              "min": 0.0003,
+              "max": 0.0003
+            },
+            "range_queries": {
+              "mean": 0.3042,
+              "stddev": 0.0173,
+              "min": 0.2843,
+              "max": 0.3158
+            },
+            "like_queries": {
+              "mean": 7.0456,
+              "stddev": 0.0827,
+              "min": 6.9533,
+              "max": 7.1131
+            },
+            "updates": {
+              "mean": 0.0361,
+              "stddev": 0.0006,
+              "min": 0.0355,
+              "max": 0.0365
+            },
+            "deletes": {
+              "mean": 0.036,
+              "stddev": 0.0003,
+              "min": 0.0358,
+              "max": 0.0363
+            },
+            "transaction_inserts": {
+              "mean": 0.0527,
+              "stddev": 0.0009,
+              "min": 0.0519,
+              "max": 0.0537
+            },
+            "aggregates": {
+              "mean": 0.0573,
+              "stddev": 0.0028,
+              "min": 0.0543,
+              "max": 0.0599
+            },
+            "join_query": {
+              "mean": 0.002,
+              "stddev": 0.0,
+              "min": 0.002,
+              "max": 0.002
+            },
+            "concurrent_reads_wall": {
+              "mean": 1.6903,
+              "stddev": 0.0297,
+              "min": 1.6579,
+              "max": 1.7161
+            },
+            "db_size_mb": {
+              "mean": 34.85,
+              "stddev": 0.0,
+              "min": 34.85,
+              "max": 34.85
+            },
+            "total_time": {
+              "mean": 10.4168,
+              "stddev": 0.0853,
+              "min": 10.3283,
+              "max": 10.4986
+            },
+            "row_count": 250000,
+            "all_runs": [
+              {
+                "sequential_inserts": 0.2382,
+                "batch_inserts": 0.9481,
+                "select_count": 0.0003,
+                "row_count": 250000,
+                "range_queries": 0.2843,
+                "like_queries": 6.9533,
+                "updates": 0.0365,
+                "deletes": 0.0359,
+                "transaction_inserts": 0.0537,
+                "aggregates": 0.0599,
+                "join_query": 0.002,
+                "concurrent_reads_wall": 1.7161,
+                "concurrent_reads_total_queries": 2000,
+                "db_size_mb": 34.85,
+                "total_time": 10.3283
+              },
+              {
+                "sequential_inserts": 0.2389,
+                "batch_inserts": 0.9493,
+                "select_count": 0.0003,
+                "row_count": 250000,
+                "range_queries": 0.3158,
+                "like_queries": 7.1131,
+                "updates": 0.0364,
+                "deletes": 0.0363,
+                "transaction_inserts": 0.0519,
+                "aggregates": 0.0577,
+                "join_query": 0.002,
+                "concurrent_reads_wall": 1.6969,
+                "concurrent_reads_total_queries": 2000,
+                "db_size_mb": 34.85,
+                "total_time": 10.4986
+              },
+              {
+                "sequential_inserts": 0.2426,
+                "batch_inserts": 0.9598,
+                "select_count": 0.0003,
+                "row_count": 250000,
+                "range_queries": 0.3126,
+                "like_queries": 7.0703,
+                "updates": 0.0355,
+                "deletes": 0.0358,
+                "transaction_inserts": 0.0524,
+                "aggregates": 0.0543,
+                "join_query": 0.002,
+                "concurrent_reads_wall": 1.6579,
+                "concurrent_reads_total_queries": 2000,
+                "db_size_mb": 34.85,
+                "total_time": 10.4235
+              }
+            ],
+            "mode": "large",
+            "mode_label": "Large dataset (WAL, exceeds cache)",
+            "sqlite_version": "3.46.1",
+            "python_version": "3.13.18"
+          }
+        }
+      }
+    },
+    "e2b": {
+      "environment": {
+        "label": "E2B",
+        "runtime": "Firecracker VM",
+        "vcpus": 2,
+        "requested_memory_mb": 4096,
+        "guest_memory_mib": 3940.0,
+        "python_version": "3.13.12",
+        "sqlite_version": "3.46.1",
+        "cpu_model": "Intel(R) Xeon(R) Processor @ 2.60GHz",
+        "kernel": "6.1.158",
+        "guest_user": "user",
+        "database_path": "/home/user/sqlite-bench/bench.db",
+        "filesystem": "ext4"
+      },
+      "started_at": "2026-12-04T06:40:28.944756+00:00",
+      "finished_at": "2026-12-04T06:41:51.899172+00:00",
+      "client_versions": {
+        "modal": "1.7.0",
+        "e2b": "2.67.1",
+        "daytona": "2.8.0"
+      },
+      "cleanup_confirmed": true,
+      "home_mount": {
+        "target": "/",
+        "source": "/dev/vda",
+        "fstype": "ext4",
+        "options": "rw,relatime"
+      },
+      "storage_probe": {
+        "bytes_written": 16777216,
+        "fsync": true,
+        "block_device_deltas": {
+          "vda": {
+            "major": 254,
+            "minor": 0,
+            "writes_completed": 130,
+            "sectors_written": 33664
+          }
+        }
+      },
+      "suites": {
+        "home": {
+          "default": {
+            "iterations": 3,
+            "sequential_inserts": {
+              "mean": 0.084,
+              "stddev": 0.0026,
+              "min": 0.0823,
+              "max": 0.087
+            },
+            "batch_inserts": {
+              "mean": 0.41,
+              "stddev": 0.0041,
+              "min": 0.4073,
+              "max": 0.4147
+            },
+            "select_count": {
+              "mean": 0.0002,
+              "stddev": 0.0,
+              "min": 0.0002,
+              "max": 0.0002
+            },
+            "range_queries": {
+              "mean": 0.1857,
+              "stddev": 0.0119,
+              "min": 0.1727,
+              "max": 0.1959
+            },
+            "like_queries": {
+              "mean": 2.0756,
+              "stddev": 0.0241,
+              "min": 2.0592,
+              "max": 2.1033
+            },
+            "updates": {
+              "mean": 0.0202,
+              "stddev": 0.0006,
+              "min": 0.0198,
+              "max": 0.0209
+            },
+            "deletes": {
+              "mean": 0.0082,
+              "stddev": 0.0005,
+              "min": 0.0078,
+              "max": 0.0087
+            },
+            "transaction_inserts": {
+              "mean": 0.0519,
+              "stddev": 0.0044,
+              "min": 0.0487,
+              "max": 0.0569
+            },
+            "aggregates": {
+              "mean": 0.0224,
+              "stddev": 0.0006,
+              "min": 0.0218,
+              "max": 0.0229
+            },
+            "join_query": {
+              "mean": 0.003,
+              "stddev": 0.0001,
+              "min": 0.0029,
+              "max": 0.0031
+            },
+            "concurrent_reads_wall": {
+              "mean": 1.6396,
+              "stddev": 0.0314,
+              "min": 1.6142,
+              "max": 1.6747
+            },
+            "db_size_mb": {
+              "mean": 8.68,
+              "stddev": 0.0,
+              "min": 8.68,
+              "max": 8.68
+            },
+            "total_time": {
+              "mean": 4.501,
+              "stddev": 0.0474,
+              "min": 4.4648,
+              "max": 4.5547
+            },
+            "row_count": 60000,
+            "all_runs": [
+              {
+                "sequential_inserts": 0.087,
+                "batch_inserts": 0.4147,
+                "select_count": 0.0002,
+                "row_count": 60000,
+                "range_queries": 0.1727,
+                "like_queries": 2.1033,
+                "updates": 0.0198,
+                "deletes": 0.0078,
+                "transaction_inserts": 0.0487,
+                "aggregates": 0.0229,
+                "join_query": 0.0029,
+                "concurrent_reads_wall": 1.6747,
+                "concurrent_reads_total_queries": 2000,
+                "db_size_mb": 8.68,
+                "total_time": 4.5547
+              },
+              {
+                "sequential_inserts": 0.0823,
+                "batch_inserts": 0.4081,
+                "select_count": 0.0002,
+                "row_count": 60000,
+                "range_queries": 0.1886,
+                "like_queries": 2.0592,
+                "updates": 0.0209,
+                "deletes": 0.0087,
+                "transaction_inserts": 0.0569,
+                "aggregates": 0.0226,
+                "join_query": 0.0031,
+                "concurrent_reads_wall": 1.6142,
+                "concurrent_reads_total_queries": 2000,
+                "db_size_mb": 8.68,
+                "total_time": 4.4648
+              },
+              {
+                "sequential_inserts": 0.0828,
+                "batch_inserts": 0.4073,
+                "select_count": 0.0002,
+                "row_count": 60000,
+                "range_queries": 0.1959,
+                "like_queries": 2.0642,
+                "updates": 0.02,
+                "deletes": 0.0082,
+                "transaction_inserts": 0.0502,
+                "aggregates": 0.0218,
+                "join_query": 0.003,
+                "concurrent_reads_wall": 1.6299,
+                "concurrent_reads_total_queries": 2000,
+                "db_size_mb": 8.68,
+                "total_time": 4.4835
+              }
+            ],
+            "mode": "default",
+            "mode_label": "Default (WAL, small dataset)",
+            "sqlite_version": "3.46.1",
+            "python_version": "3.13.12"
+          },
+          "fsync": {
+            "iterations": 3,
+            "sequential_inserts": {
+              "mean": 0.0452,
+              "stddev": 0.0028,
+              "min": 0.0435,
+              "max": 0.0484
+            },
+            "batch_inserts": {
+              "mean": 0.1712,
+              "stddev": 0.0118,
+              "min": 0.1616,
+              "max": 0.1843
+            },
+            "select_count": {
+              "mean": 0.0001,
+              "stddev": 0.0,
+              "min": 0.0001,
+              "max": 0.0001
+            },
+            "range_queries": {
+              "mean": 0.0873,
+              "stddev": 0.0039,
+              "min": 0.083,
+              "max": 0.0904
+            },
+            "like_queries": {
+              "mean": 0.2618,
+              "stddev": 0.0241,
+              "min": 0.2446,
+              "max": 0.2893
+            },
+            "updates": {
+              "mean": 0.0113,
+              "stddev": 0.0003,
+              "min": 0.011,
+              "max": 0.0116
+            },
+            "deletes": {
+              "mean": 0.0084,
+              "stddev": 0.0004,
+              "min": 0.0079,
+              "max": 0.0087
+            },
+            "transaction_inserts": {
+              "mean": 0.0431,
+              "stddev": 0.0029,
+              "min": 0.0402,
+              "max": 0.046
+            },
+            "aggregates": {
+              "mean": 0.0103,
+              "stddev": 0.0002,
+              "min": 0.0101,
+              "max": 0.0105
+            },
+            "join_query": {
+              "mean": 0.0031,
+              "stddev": 0.0002,
+              "min": 0.0029,
+              "max": 0.0033
+            },
+            "concurrent_reads_wall": {
+              "mean": 2.1582,
+              "stddev": 0.8121,
+              "min": 1.677,
+              "max": 3.0958
+            },
+            "db_size_mb": {
+              "mean": 4.05,
+              "stddev": 0.0,
+              "min": 4.05,
+              "max": 4.05
+            },
+            "total_time": {
+              "mean": 2.7999,
+              "stddev": 0.7907,
+              "min": 2.3305,
+              "max": 3.7128
+            },
+            "row_count": 25000,
+            "all_runs": [
+              {
+                "sequential_inserts": 0.0437,
+                "batch_inserts": 0.1843,
+                "select_count": 0.0001,
+                "row_count": 25000,
+                "range_queries": 0.0886,
+                "like_queries": 0.2893,
+                "updates": 0.0112,
+                "deletes": 0.0085,
+                "transaction_inserts": 0.0402,
+                "aggregates": 0.0104,
+                "join_query": 0.003,
+                "concurrent_reads_wall": 1.677,
+                "concurrent_reads_total_queries": 2000,
+                "db_size_mb": 4.05,
+                "total_time": 2.3563
+              },
+              {
+                "sequential_inserts": 0.0435,
+                "batch_inserts": 0.1676,
+                "select_count": 0.0001,
+                "row_count": 25000,
+                "range_queries": 0.0904,
+                "like_queries": 0.2515,
+                "updates": 0.011,
+                "deletes": 0.0079,
+                "transaction_inserts": 0.043,
+                "aggregates": 0.0105,
+                "join_query": 0.0033,
+                "concurrent_reads_wall": 1.7017,
+                "concurrent_reads_total_queries": 2000,
+                "db_size_mb": 4.05,
+                "total_time": 2.3305
+              },
+              {
+                "sequential_inserts": 0.0484,
+                "batch_inserts": 0.1616,
+                "select_count": 0.0001,
+                "row_count": 25000,
+                "range_queries": 0.083,
+                "like_queries": 0.2446,
+                "updates": 0.0116,
+                "deletes": 0.0087,
+                "transaction_inserts": 0.046,
+                "aggregates": 0.0101,
+                "join_query": 0.0029,
+                "concurrent_reads_wall": 3.0958,
+                "concurrent_reads_total_queries": 2000,
+                "db_size_mb": 4.05,
+                "total_time": 3.7128
+              }
+            ],
+            "mode": "fsync",
+            "mode_label": "Fsync stress (synchronous=FULL, no WAL)",
+            "sqlite_version": "3.46.1",
+            "python_version": "3.13.12"
+          },
+          "large": {
+            "iterations": 3,
+            "sequential_inserts": {
+              "mean": 0.4831,
+              "stddev": 0.0173,
+              "min": 0.4656,
+              "max": 0.5002
+            },
+            "batch_inserts": {
+              "mean": 1.8612,
+              "stddev": 0.0629,
+              "min": 1.7916,
+              "max": 1.9138
+            },
+            "select_count": {
+              "mean": 0.0004,
+              "stddev": 0.0001,
+              "min": 0.0004,
+              "max": 0.0005
+            },
+            "range_queries": {
+              "mean": 0.6149,
+              "stddev": 0.0348,
+              "min": 0.5794,
+              "max": 0.649
+            },
+            "like_queries": {
+              "mean": 14.1323,
+              "stddev": 0.4193,
+              "min": 13.702,
+              "max": 14.5396
+            },
+            "updates": {
+              "mean": 0.0807,
+              "stddev": 0.0059,
+              "min": 0.0772,
+              "max": 0.0876
+            },
+            "deletes": {
+              "mean": 0.081,
+              "stddev": 0.0069,
+              "min": 0.0745,
+              "max": 0.0883
+            },
+            "transaction_inserts": {
+              "mean": 0.1216,
+              "stddev": 0.0116,
+              "min": 0.1094,
+              "max": 0.1324
+            },
+            "aggregates": {
+              "mean": 0.1113,
+              "stddev": 0.0021,
+              "min": 0.1093,
+              "max": 0.1135
+            },
+            "join_query": {
+              "mean": 0.0044,
+              "stddev": 0.0003,
+              "min": 0.004,
+              "max": 0.0046
+            },
+            "concurrent_reads_wall": {
+              "mean": 1.6648,
+              "stddev": 0.06,
+              "min": 1.6132,
+              "max": 1.7306
+            },
+            "db_size_mb": {
+              "mean": 34.85,
+              "stddev": 0.0,
+              "min": 34.85,
+              "max": 34.85
+            },
+            "total_time": {
+              "mean": 19.1559,
+              "stddev": 0.4451,
+              "min": 18.6785,
+              "max": 19.5594
+            },
+            "row_count": 250000,
+            "all_runs": [
+              {
+                "sequential_inserts": 0.4656,
+                "batch_inserts": 1.7916,
+                "select_count": 0.0004,
+                "row_count": 250000,
+                "range_queries": 0.5794,
+                "like_queries": 13.702,
+                "updates": 0.0876,
+                "deletes": 0.0803,
+                "transaction_inserts": 0.123,
+                "aggregates": 0.1135,
+                "join_query": 0.0045,
+                "concurrent_reads_wall": 1.7306,
+                "concurrent_reads_total_queries": 2000,
+                "db_size_mb": 34.85,
+                "total_time": 18.6785
+              },
+              {
+                "sequential_inserts": 0.5002,
+                "batch_inserts": 1.8783,
+                "select_count": 0.0005,
+                "row_count": 250000,
+                "range_queries": 0.6164,
+                "like_queries": 14.5396,
+                "updates": 0.0772,
+                "deletes": 0.0883,
+                "transaction_inserts": 0.1324,
+                "aggregates": 0.1093,
+                "join_query": 0.004,
+                "concurrent_reads_wall": 1.6132,
+                "concurrent_reads_total_queries": 2000,
+                "db_size_mb": 34.85,
+                "total_time": 19.5594
+              },
+              {
+                "sequential_inserts": 0.4836,
+                "batch_inserts": 1.9138,
+                "select_count": 0.0004,
+                "row_count": 250000,
+                "range_queries": 0.649,
+                "like_queries": 14.1554,
+                "updates": 0.0774,
+                "deletes": 0.0745,
+                "transaction_inserts": 0.1094,
+                "aggregates": 0.1111,
+                "join_query": 0.0046,
+                "concurrent_reads_wall": 1.6507,
+                "concurrent_reads_total_queries": 2000,
+                "db_size_mb": 34.85,
+                "total_time": 19.2299
+              }
+            ],
+            "mode": "large",
+            "mode_label": "Large dataset (WAL, exceeds cache)",
+            "sqlite_version": "3.46.1",
+            "python_version": "3.13.12"
+          }
+        }
+      }
+    },
+    "daytona": {
+      "environment": {
+        "label": "Daytona VM",
+        "runtime": "Daytona v2 Linux VM",
+        "vcpus": 2,
+        "requested_memory_mb": 4096,
+        "guest_memory_mib": 3933.6,
+        "python_version": "3.13.18",
+        "sqlite_version": "3.46.1",
+        "cpu_model": "AMD EPYC",
+        "kernel": "6.18.57",
+        "guest_user": "root",
+        "database_path": "/root/sqlite-bench/bench.db",
+        "filesystem": "overlay"
+      },
+      "started_at": "2026-12-04T06:40:30.095819+00:00",
+      "finished_at": "2026-12-04T06:41:13.369347+00:00",
+      "client_versions": {
+        "modal": "1.7.0",
+        "e2b": "2.67.1",
+        "daytona": "2.8.0"
+      },
+      "cleanup_confirmed": true,
+      "home_mount": {
+        "target": "/",
+        "source": "overlay",
+        "fstype": "overlay",
+        "options": "rw,relatime,lowerdir=/mnt/l4:/mnt/l3:/mnt/l2:/mnt/l1:/mnt/l0,upperdir=/mnt/scratch/upper,workdir=/mnt/scratch/work,uuid=on"
+      },
+      "storage_probe": {
+        "bytes_written": 16777216,
+        "fsync": true,
+        "block_device_deltas": {
+          "vdb": {
+            "major": 254,
+            "minor": 16,
+            "writes_completed": 61,
+            "sectors_written": 33224
+          }
+        }
+      },
+      "suites": {
+        "home": {
+          "default": {
+            "iterations": 3,
+            "sequential_inserts": {
+              "mean": 0.0433,
+              "stddev": 0.0007,
+              "min": 0.0425,
+              "max": 0.0438
+            },
+            "batch_inserts": {
+              "mean": 0.2229,
+              "stddev": 0.0022,
+              "min": 0.2209,
+              "max": 0.2252
+            },
+            "select_count": {
+              "mean": 0.0001,
+              "stddev": 0.0,
+              "min": 0.0001,
+              "max": 0.0001
+            },
+            "range_queries": {
+              "mean": 0.0875,
+              "stddev": 0.0099,
+              "min": 0.0761,
+              "max": 0.0932
+            },
+            "like_queries": {
+              "mean": 0.798,
+              "stddev": 0.0142,
+              "min": 0.7878,
+              "max": 0.8142
+            },
+            "updates": {
+              "mean": 0.0115,
+              "stddev": 0.0004,
+              "min": 0.0112,
+              "max": 0.012
+            },
+            "deletes": {
+              "mean": 0.0044,
+              "stddev": 0.0002,
+              "min": 0.0043,
+              "max": 0.0046
+            },
+            "transaction_inserts": {
+              "mean": 0.0239,
+              "stddev": 0.0012,
+              "min": 0.0231,
+              "max": 0.0253
+            },
+            "aggregates": {
+              "mean": 0.0126,
+              "stddev": 0.0016,
+              "min": 0.0108,
+              "max": 0.0135
+            },
+            "join_query": {
+              "mean": 0.0016,
+              "stddev": 0.0003,
+              "min": 0.0013,
+              "max": 0.0018
+            },
+            "concurrent_reads_wall": {
+              "mean": 1.3551,
+              "stddev": 0.082,
+              "min": 1.2691,
+              "max": 1.4323
+            },
+            "db_size_mb": {
+              "mean": 8.68,
+              "stddev": 0.0,
+              "min": 8.68,
+              "max": 8.68
+            },
+            "total_time": {
+              "mean": 2.5609,
+              "stddev": 0.0939,
+              "min": 2.4555,
+              "max": 2.6357
+            },
+            "row_count": 60000,
+            "all_runs": [
+              {
+                "sequential_inserts": 0.0425,
+                "batch_inserts": 0.2209,
+                "select_count": 0.0001,
+                "row_count": 60000,
+                "range_queries": 0.0761,
+                "like_queries": 0.792,
+                "updates": 0.012,
+                "deletes": 0.0046,
+                "transaction_inserts": 0.0231,
+                "aggregates": 0.0135,
+                "join_query": 0.0016,
+                "concurrent_reads_wall": 1.2691,
+                "concurrent_reads_total_queries": 2000,
+                "db_size_mb": 8.68,
+                "total_time": 2.4555
+              },
+              {
+                "sequential_inserts": 0.0435,
+                "batch_inserts": 0.2226,
+                "select_count": 0.0001,
+                "row_count": 60000,
+                "range_queries": 0.0932,
+                "like_queries": 0.7878,
+                "updates": 0.0112,
+                "deletes": 0.0044,
+                "transaction_inserts": 0.0253,
+                "aggregates": 0.0135,
+                "join_query": 0.0018,
+                "concurrent_reads_wall": 1.4323,
+                "concurrent_reads_total_queries": 2000,
+                "db_size_mb": 8.68,
+                "total_time": 2.6357
+              },
+              {
+                "sequential_inserts": 0.0438,
+                "batch_inserts": 0.2252,
+                "select_count": 0.0001,
+                "row_count": 60000,
+                "range_queries": 0.0932,
+                "like_queries": 0.8142,
+                "updates": 0.0113,
+                "deletes": 0.0043,
+                "transaction_inserts": 0.0233,
+                "aggregates": 0.0108,
+                "join_query": 0.0013,
+                "concurrent_reads_wall": 1.3639,
+                "concurrent_reads_total_queries": 2000,
+                "db_size_mb": 8.68,
+                "total_time": 2.5914
+              }
+            ],
+            "mode": "default",
+            "mode_label": "Default (WAL, small dataset)",
+            "sqlite_version": "3.46.1",
+            "python_version": "3.13.18"
+          },
+          "fsync": {
+            "iterations": 3,
+            "sequential_inserts": {
+              "mean": 0.0229,
+              "stddev": 0.0003,
+              "min": 0.0226,
+              "max": 0.0231
+            },
+            "batch_inserts": {
+              "mean": 0.086,
+              "stddev": 0.0012,
+              "min": 0.0853,
+              "max": 0.0873
+            },
+            "select_count": {
+              "mean": 0.0001,
+              "stddev": 0.0,
+              "min": 0.0001,
+              "max": 0.0001
+            },
+            "range_queries": {
+              "mean": 0.041,
+              "stddev": 0.0046,
+              "min": 0.0357,
+              "max": 0.0438
+            },
+            "like_queries": {
+              "mean": 0.1283,
+              "stddev": 0.0028,
+              "min": 0.1251,
+              "max": 0.13
+            },
+            "updates": {
+              "mean": 0.006,
+              "stddev": 0.0001,
+              "min": 0.0059,
+              "max": 0.006
+            },
+            "deletes": {
+              "mean": 0.0041,
+              "stddev": 0.0003,
+              "min": 0.0038,
+              "max": 0.0043
+            },
+            "transaction_inserts": {
+              "mean": 0.0206,
+              "stddev": 0.0001,
+              "min": 0.0205,
+              "max": 0.0206
+            },
+            "aggregates": {
+              "mean": 0.0053,
+              "stddev": 0.0002,
+              "min": 0.0051,
+              "max": 0.0054
+            },
+            "join_query": {
+              "mean": 0.0014,
+              "stddev": 0.0003,
+              "min": 0.0012,
+              "max": 0.0018
+            },
+            "concurrent_reads_wall": {
+              "mean": 1.0377,
+              "stddev": 0.146,
+              "min": 0.8697,
+              "max": 1.1341
+            },
+            "db_size_mb": {
+              "mean": 4.05,
+              "stddev": 0.0,
+              "min": 4.05,
+              "max": 4.05
+            },
+            "total_time": {
+              "mean": 1.3533,
+              "stddev": 0.1526,
+              "min": 1.1777,
+              "max": 1.454
+            },
+            "row_count": 25000,
+            "all_runs": [
+              {
+                "sequential_inserts": 0.0226,
+                "batch_inserts": 0.0873,
+                "select_count": 0.0001,
+                "row_count": 25000,
+                "range_queries": 0.0357,
+                "like_queries": 0.1251,
+                "updates": 0.006,
+                "deletes": 0.0042,
+                "transaction_inserts": 0.0205,
+                "aggregates": 0.0053,
+                "join_query": 0.0012,
+                "concurrent_reads_wall": 0.8697,
+                "concurrent_reads_total_queries": 2000,
+                "db_size_mb": 4.05,
+                "total_time": 1.1777
+              },
+              {
+                "sequential_inserts": 0.0231,
+                "batch_inserts": 0.0853,
+                "select_count": 0.0001,
+                "row_count": 25000,
+                "range_queries": 0.0438,
+                "like_queries": 0.1298,
+                "updates": 0.006,
+                "deletes": 0.0038,
+                "transaction_inserts": 0.0206,
+                "aggregates": 0.0051,
+                "join_query": 0.0012,
+                "concurrent_reads_wall": 1.1093,
+                "concurrent_reads_total_queries": 2000,
+                "db_size_mb": 4.05,
+                "total_time": 1.4281
+              },
+              {
+                "sequential_inserts": 0.0229,
+                "batch_inserts": 0.0853,
+                "select_count": 0.0001,
+                "row_count": 25000,
+                "range_queries": 0.0436,
+                "like_queries": 0.13,
+                "updates": 0.0059,
+                "deletes": 0.0043,
+                "transaction_inserts": 0.0206,
+                "aggregates": 0.0054,
+                "join_query": 0.0018,
+                "concurrent_reads_wall": 1.1341,
+                "concurrent_reads_total_queries": 2000,
+                "db_size_mb": 4.05,
+                "total_time": 1.454
+              }
+            ],
+            "mode": "fsync",
+            "mode_label": "Fsync stress (synchronous=FULL, no WAL)",
+            "sqlite_version": "3.46.1",
+            "python_version": "3.13.18"
+          },
+          "large": {
+            "iterations": 3,
+            "sequential_inserts": {
+              "mean": 0.2348,
+              "stddev": 0.0029,
+              "min": 0.2315,
+              "max": 0.2369
+            },
+            "batch_inserts": {
+              "mean": 0.9171,
+              "stddev": 0.0074,
+              "min": 0.9089,
+              "max": 0.9233
+            },
+            "select_count": {
+              "mean": 0.0003,
+              "stddev": 0.0,
+              "min": 0.0003,
+              "max": 0.0003
+            },
+            "range_queries": {
+              "mean": 0.2694,
+              "stddev": 0.0271,
+              "min": 0.2381,
+              "max": 0.2858
+            },
+            "like_queries": {
+              "mean": 5.6551,
+              "stddev": 0.1458,
+              "min": 5.5037,
+              "max": 5.7946
+            },
+            "updates": {
+              "mean": 0.034,
+              "stddev": 0.0026,
+              "min": 0.031,
+              "max": 0.0355
+            },
+            "deletes": {
+              "mean": 0.0269,
+              "stddev": 0.0029,
+              "min": 0.0239,
+              "max": 0.0297
+            },
+            "transaction_inserts": {
+              "mean": 0.0518,
+              "stddev": 0.0017,
+              "min": 0.0498,
+              "max": 0.053
+            },
+            "aggregates": {
+              "mean": 0.0538,
+              "stddev": 0.0018,
+              "min": 0.0522,
+              "max": 0.0557
+            },
+            "join_query": {
+              "mean": 0.002,
+              "stddev": 0.0001,
+              "min": 0.0019,
+              "max": 0.0021
+            },
+            "concurrent_reads_wall": {
+              "mean": 1.5047,
+              "stddev": 0.0689,
+              "min": 1.4407,
+              "max": 1.5777
+            },
+            "db_size_mb": {
+              "mean": 34.85,
+              "stddev": 0.0,
+              "min": 34.85,
+              "max": 34.85
+            },
+            "total_time": {
+              "mean": 8.7499,
+              "stddev": 0.1707,
+              "min": 8.5528,
+              "max": 8.8494
+            },
+            "row_count": 250000,
+            "all_runs": [
+              {
+                "sequential_inserts": 0.2315,
+                "batch_inserts": 0.9233,
+                "select_count": 0.0003,
+                "row_count": 250000,
+                "range_queries": 0.2381,
+                "like_queries": 5.5037,
+                "updates": 0.031,
+                "deletes": 0.0239,
+                "transaction_inserts": 0.0498,
+                "aggregates": 0.0536,
+                "join_query": 0.0019,
+                "concurrent_reads_wall": 1.4957,
+                "concurrent_reads_total_queries": 2000,
+                "db_size_mb": 34.85,
+                "total_time": 8.5528
+              },
+              {
+                "sequential_inserts": 0.2369,
+                "batch_inserts": 0.9089,
+                "select_count": 0.0003,
+                "row_count": 250000,
+                "range_queries": 0.2858,
+                "like_queries": 5.6669,
+                "updates": 0.0354,
+                "deletes": 0.0272,
+                "transaction_inserts": 0.0525,
+                "aggregates": 0.0557,
+                "join_query": 0.0021,
+                "concurrent_reads_wall": 1.5777,
+                "concurrent_reads_total_queries": 2000,
+                "db_size_mb": 34.85,
+                "total_time": 8.8494
+              },
+              {
+                "sequential_inserts": 0.2359,
+                "batch_inserts": 0.9192,
+                "select_count": 0.0003,
+                "row_count": 250000,
+                "range_queries": 0.2844,
+                "like_queries": 5.7946,
+                "updates": 0.0355,
+                "deletes": 0.0297,
+                "transaction_inserts": 0.053,
+                "aggregates": 0.0522,
+                "join_query": 0.002,
+                "concurrent_reads_wall": 1.4407,
+                "concurrent_reads_total_queries": 2000,
+                "db_size_mb": 34.85,
+                "total_time": 8.8475
+              }
+            ],
+            "mode": "large",
+            "mode_label": "Large dataset (WAL, exceeds cache)",
+            "sqlite_version": "3.46.1",
+            "python_version": "3.13.18"
+          }
+        }
+      }
+    }
+  }
+}
