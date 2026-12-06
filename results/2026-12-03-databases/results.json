@@ -1,0 +1,662 @@
+{
+  "providers": {
+    "modal": "Modal VM",
+    "e2b": "E2B",
+    "daytona": "Daytona VM"
+  },
+  "results": {
+    "modal": {
+      "postgres": {
+        "tpcb-like": {
+          "throughput": {
+            "mean": 9623.134664000001,
+            "stddev": 2979.4721873109042
+          },
+          "iterations": [
+            {
+              "iteration": 1,
+              "transactions_per_second": 6239.979182,
+              "latency_mean_ms": 0.639,
+              "latency_p95_sampled_ms": 1.443,
+              "latency_p99_sampled_ms": 1.942,
+              "latency_sample_count": 37445,
+              "transactions": 374411,
+              "stats_before": "1480838|2649930|20211.106|654.15\n",
+              "stats_after": "2101298|12533746|87483.113|814.542\n"
+            },
+            {
+              "iteration": 2,
+              "transactions_per_second": 10773.465,
+              "latency_mean_ms": 0.37,
+              "latency_p95_sampled_ms": 0.904,
+              "latency_p99_sampled_ms": 1.394,
+              "latency_sample_count": 64702,
+              "transactions": 646404,
+              "stats_before": "2101364|12533926|87487.047|814.542\n",
+              "stats_after": "3082824|27991956|122152.881|1686.187\n"
+            },
+            {
+              "iteration": 3,
+              "transactions_per_second": 11855.95981,
+              "latency_mean_ms": 0.336,
+              "latency_p95_sampled_ms": 0.813,
+              "latency_p99_sampled_ms": 1.217,
+              "latency_sample_count": 71139,
+              "transactions": 711382,
+              "stats_before": "3082890|27992136|122157.503|1686.187\n",
+              "stats_after": "3935245|44055917|146650.432|2799.601\n"
+            }
+          ],
+          "latency_p95_sampled_ms_mean": 1.0533333333333332
+        },
+        "select-only": {
+          "throughput": {
+            "mean": 71649.98379066667,
+            "stddev": 4829.609438196808
+          },
+          "iterations": [
+            {
+              "iteration": 1,
+              "transactions_per_second": 66079.631655,
+              "latency_mean_ms": 0.059,
+              "latency_p95_sampled_ms": 0.108,
+              "latency_p99_sampled_ms": 0.325,
+              "latency_sample_count": 396481,
+              "transactions": 3964654,
+              "stats_before": "5114245|47078100|177207.748|3497.934\n",
+              "stats_after": "11289385|60786130|296305.101|4048.889\n"
+            },
+            {
+              "iteration": 2,
+              "transactions_per_second": 74203.837272,
+              "latency_mean_ms": 0.053,
+              "latency_p95_sampled_ms": 0.092,
+              "latency_p99_sampled_ms": 0.282,
+              "latency_sample_count": 445166,
+              "transactions": 4452201,
+              "stats_before": "11289451|60786310|296306.382|4048.889\n",
+              "stats_after": "18254867|76083337|411683.63|4048.889\n"
+            },
+            {
+              "iteration": 3,
+              "transactions_per_second": 74666.482445,
+              "latency_mean_ms": 0.052,
+              "latency_p95_sampled_ms": 0.09,
+              "latency_p99_sampled_ms": 0.284,
+              "latency_sample_count": 448002,
+              "transactions": 4480005,
+              "stats_before": "18254933|76083517|411691.402|4048.889\n",
+              "stats_after": "25267048|91472865|528114.758|4048.889\n"
+            }
+          ],
+          "latency_p95_sampled_ms_mean": 0.09666666666666666
+        }
+      },
+      "rocksdb": {
+        "readrandom": {
+          "throughput": {
+            "mean": 85513.0,
+            "stddev": 3361.4431424612853
+          },
+          "iterations": [
+            {
+              "iteration": 1,
+              "operations_per_second": 87923.0,
+              "micros_per_operation_reported": 22.747,
+              "database_sst_bytes": 6337533272,
+              "free_disk_bytes": 534206578688,
+              "latency_p99_by_operation_us": {
+                "read": 65.55
+              }
+            },
+            {
+              "iteration": 2,
+              "operations_per_second": 86943.0,
+              "micros_per_operation_reported": 23.003,
+              "database_sst_bytes": 6337533272,
+              "free_disk_bytes": 534206435328,
+              "latency_p99_by_operation_us": {
+                "read": 70.04
+              }
+            },
+            {
+              "iteration": 3,
+              "operations_per_second": 81673.0,
+              "micros_per_operation_reported": 24.488,
+              "database_sst_bytes": 6337533272,
+              "free_disk_bytes": 534206283776,
+              "latency_p99_by_operation_us": {
+                "read": 213.07
+              }
+            }
+          ],
+          "latency_p99_us_mean_by_operation": {
+            "read": 116.22
+          }
+        },
+        "overwrite": {
+          "throughput": {
+            "mean": 8597.666666666666,
+            "stddev": 56.12783029240782
+          },
+          "iterations": [
+            {
+              "iteration": 1,
+              "operations_per_second": 8619.0,
+              "micros_per_operation_reported": 116.01,
+              "database_sst_bytes": 6838171306,
+              "free_disk_bytes": 533685161984,
+              "latency_p99_by_operation_us": {
+                "write": 852.81
+              }
+            },
+            {
+              "iteration": 2,
+              "operations_per_second": 8640.0,
+              "micros_per_operation_reported": 115.736,
+              "database_sst_bytes": 7127757329,
+              "free_disk_bytes": 533393915904,
+              "latency_p99_by_operation_us": {
+                "write": 842.11
+              }
+            },
+            {
+              "iteration": 3,
+              "operations_per_second": 8534.0,
+              "micros_per_operation_reported": 117.174,
+              "database_sst_bytes": 6929900085,
+              "free_disk_bytes": 533598322688,
+              "latency_p99_by_operation_us": {
+                "write": 870.12
+              }
+            }
+          ],
+          "latency_p99_us_mean_by_operation": {
+            "write": 855.0133333333333
+          }
+        },
+        "readrandomwriterandom": {
+          "throughput": {
+            "mean": 16008.333333333334,
+            "stddev": 2034.1534684810124
+          },
+          "iterations": [
+            {
+              "iteration": 1,
+              "operations_per_second": 14572.0,
+              "micros_per_operation_reported": 137.245,
+              "database_sst_bytes": 7030636269,
+              "free_disk_bytes": 533485264896,
+              "latency_p99_by_operation_us": {
+                "read": 1102.04,
+                "write": 1844.76
+              }
+            },
+            {
+              "iteration": 2,
+              "operations_per_second": 18336.0,
+              "micros_per_operation_reported": 109.07,
+              "database_sst_bytes": 6968298977,
+              "free_disk_bytes": 533523456000,
+              "latency_p99_by_operation_us": {
+                "read": 988.17,
+                "write": 1764.9
+              }
+            },
+            {
+              "iteration": 3,
+              "operations_per_second": 15117.0,
+              "micros_per_operation_reported": 132.276,
+              "database_sst_bytes": 7083983011,
+              "free_disk_bytes": 533428101120,
+              "latency_p99_by_operation_us": {
+                "read": 1094.24,
+                "write": 1838.32
+              }
+            }
+          ],
+          "latency_p99_us_mean_by_operation": {
+            "read": 1061.4833333333333,
+            "write": 1815.9933333333333
+          }
+        }
+      }
+    },
+    "e2b": {
+      "postgres": {
+        "tpcb-like": {
+          "throughput": {
+            "mean": 4326.132692666667,
+            "stddev": 537.691846305146
+          },
+          "iterations": [
+            {
+              "iteration": 1,
+              "transactions_per_second": 3752.947768,
+              "latency_mean_ms": 1.064,
+              "latency_p95_sampled_ms": 1.868,
+              "latency_p99_sampled_ms": 3.694,
+              "latency_sample_count": 22328,
+              "transactions": 225193,
+              "stats_before": "1430656|1688689|28403.098|1619.515\n",
+              "stats_after": "1791117|7785088|63861.356|1794.677\n"
+            },
+            {
+              "iteration": 2,
+              "transactions_per_second": 4406.068911,
+              "latency_mean_ms": 0.906,
+              "latency_p95_sampled_ms": 1.545,
+              "latency_p99_sampled_ms": 2.917,
+              "latency_sample_count": 26341,
+              "transactions": 264375,
+              "stats_before": "1791183|7785268|63871.467|1794.677\n",
+              "stats_after": "2171770|14078851|78763.531|2775.779\n"
+            },
+            {
+              "iteration": 3,
+              "transactions_per_second": 4819.381399,
+              "latency_mean_ms": 0.829,
+              "latency_p95_sampled_ms": 1.355,
+              "latency_p99_sampled_ms": 1.995,
+              "latency_sample_count": 28718,
+              "transactions": 289181,
+              "stats_before": "2171836|14079031|78765.058|2775.779\n",
+              "stats_after": "2433458|20707917|86402.209|3283.09\n"
+            }
+          ],
+          "latency_p95_sampled_ms_mean": 1.5893333333333333
+        },
+        "select-only": {
+          "throughput": {
+            "mean": 20833.280069333334,
+            "stddev": 207.51595147276592
+          },
+          "iterations": [
+            {
+              "iteration": 1,
+              "transactions_per_second": 21072.434801,
+              "latency_mean_ms": 0.189,
+              "latency_p95_sampled_ms": 0.483,
+              "latency_p99_sampled_ms": 0.737,
+              "latency_sample_count": 126723,
+              "transactions": 1264342,
+              "stats_before": "2832985|21770819|119328.792|3441.123\n",
+              "stats_after": "4709419|26254825|233775.377|4010.815\n"
+            },
+            {
+              "iteration": 2,
+              "transactions_per_second": 20726.611261,
+              "latency_mean_ms": 0.192,
+              "latency_p95_sampled_ms": 0.484,
+              "latency_p99_sampled_ms": 0.736,
+              "latency_sample_count": 124608,
+              "transactions": 1243473,
+              "stats_before": "4709485|26255005|233781.197|4010.815\n",
+              "stats_after": "6534537|30648758|345786.727|4010.815\n"
+            },
+            {
+              "iteration": 3,
+              "transactions_per_second": 20700.794146,
+              "latency_mean_ms": 0.192,
+              "latency_p95_sampled_ms": 0.505,
+              "latency_p99_sampled_ms": 0.783,
+              "latency_sample_count": 124461,
+              "transactions": 1241957,
+              "stats_before": "6534603|30648938|345792.893|4010.815\n",
+              "stats_after": "8357499|35037267|456984.432|4010.815\n"
+            }
+          ],
+          "latency_p95_sampled_ms_mean": 0.49066666666666664
+        }
+      },
+      "rocksdb": {
+        "readrandom": {
+          "throughput": {
+            "mean": 24832.0,
+            "stddev": 324.7629905023046
+          },
+          "iterations": [
+            {
+              "iteration": 1,
+              "operations_per_second": 25207.0,
+              "micros_per_operation_reported": 79.342,
+              "database_sst_bytes": 6337533656,
+              "free_disk_bytes": 4022001664,
+              "latency_p99_by_operation_us": {
+                "read": 355.54
+              }
+            },
+            {
+              "iteration": 2,
+              "operations_per_second": 24646.0,
+              "micros_per_operation_reported": 81.148,
+              "database_sst_bytes": 6337533656,
+              "free_disk_bytes": 4021858304,
+              "latency_p99_by_operation_us": {
+                "read": 238.74
+              }
+            },
+            {
+              "iteration": 3,
+              "operations_per_second": 24643.0,
+              "micros_per_operation_reported": 81.158,
+              "database_sst_bytes": 6337533656,
+              "free_disk_bytes": 4021714944,
+              "latency_p99_by_operation_us": {
+                "read": 241.97
+              }
+            }
+          ],
+          "latency_p99_us_mean_by_operation": {
+            "read": 278.75
+          }
+        },
+        "overwrite": {
+          "throughput": {
+            "mean": 2443.6666666666665,
+            "stddev": 80.10201828501785
+          },
+          "iterations": [
+            {
+              "iteration": 1,
+              "operations_per_second": 2366.0,
+              "micros_per_operation_reported": 422.503,
+              "database_sst_bytes": 6506038367,
+              "free_disk_bytes": 3834331136,
+              "latency_p99_by_operation_us": {
+                "write": 667.26
+              }
+            },
+            {
+              "iteration": 2,
+              "operations_per_second": 2439.0,
+              "micros_per_operation_reported": 409.969,
+              "database_sst_bytes": 6611676593,
+              "free_disk_bytes": 3723960320,
+              "latency_p99_by_operation_us": {
+                "write": 579.5
+              }
+            },
+            {
+              "iteration": 3,
+              "operations_per_second": 2526.0,
+              "micros_per_operation_reported": 395.733,
+              "database_sst_bytes": 6633825496,
+              "free_disk_bytes": 3696005120,
+              "latency_p99_by_operation_us": {
+                "write": 577.49
+              }
+            }
+          ],
+          "latency_p99_us_mean_by_operation": {
+            "write": 608.0833333333334
+          }
+        },
+        "readrandomwriterandom": {
+          "throughput": {
+            "mean": 16866.666666666668,
+            "stddev": 1364.6136205290247
+          },
+          "iterations": [
+            {
+              "iteration": 1,
+              "operations_per_second": 16779.0,
+              "micros_per_operation_reported": 119.19,
+              "database_sst_bytes": 6583181595,
+              "free_disk_bytes": 3733602304,
+              "latency_p99_by_operation_us": {
+                "read": 328.3,
+                "write": 1222.61
+              }
+            },
+            {
+              "iteration": 2,
+              "operations_per_second": 18273.0,
+              "micros_per_operation_reported": 109.445,
+              "database_sst_bytes": 6689898199,
+              "free_disk_bytes": 3618074624,
+              "latency_p99_by_operation_us": {
+                "read": 250.06,
+                "write": 1180.31
+              }
+            },
+            {
+              "iteration": 3,
+              "operations_per_second": 15548.0,
+              "micros_per_operation_reported": 128.631,
+              "database_sst_bytes": 6594062281,
+              "free_disk_bytes": 3729354752,
+              "latency_p99_by_operation_us": {
+                "read": 336.37,
+                "write": 1217.35
+              }
+            }
+          ],
+          "latency_p99_us_mean_by_operation": {
+            "read": 304.91,
+            "write": 1206.7566666666667
+          }
+        }
+      }
+    },
+    "daytona": {
+      "postgres": {
+        "tpcb-like": {
+          "throughput": {
+            "mean": 10853.504261666667,
+            "stddev": 1219.5322525558363
+          },
+          "iterations": [
+            {
+              "iteration": 1,
+              "transactions_per_second": 9799.63416,
+              "latency_mean_ms": 0.407,
+              "latency_p95_sampled_ms": 1.118,
+              "latency_p99_sampled_ms": 1.518,
+              "latency_sample_count": 58854,
+              "transactions": 587957,
+              "stats_before": "1562075|4208004|10638.161|528.921\n",
+              "stats_after": "2536841|19291338|34937.504|817.593\n"
+            },
+            {
+              "iteration": 2,
+              "transactions_per_second": 10571.565236,
+              "latency_mean_ms": 0.377,
+              "latency_p95_sampled_ms": 1.047,
+              "latency_p99_sampled_ms": 1.426,
+              "latency_sample_count": 63495,
+              "transactions": 634282,
+              "stats_before": "2536907|19291518|34940.048|817.593\n",
+              "stats_after": "3446678|33928553|55674.523|1907.141\n"
+            },
+            {
+              "iteration": 3,
+              "transactions_per_second": 12189.313389,
+              "latency_mean_ms": 0.327,
+              "latency_p95_sampled_ms": 0.898,
+              "latency_p99_sampled_ms": 1.24,
+              "latency_sample_count": 73121,
+              "transactions": 731330,
+              "stats_before": "3446744|33928733|55677.414|1907.141\n",
+              "stats_after": "4222115|50429211|65899.551|2667.497\n"
+            }
+          ],
+          "latency_p95_sampled_ms_mean": 1.021
+        },
+        "select-only": {
+          "throughput": {
+            "mean": 44969.794489,
+            "stddev": 808.7767746541989
+          },
+          "iterations": [
+            {
+              "iteration": 1,
+              "transactions_per_second": 45616.812759,
+              "latency_mean_ms": 0.086,
+              "latency_p95_sampled_ms": 0.327,
+              "latency_p99_sampled_ms": 0.532,
+              "latency_sample_count": 273882,
+              "transactions": 2736998,
+              "stats_before": "5137574|52801077|91243.798|3301.574\n",
+              "stats_after": "9271502|62431104|193253.984|4001.388\n"
+            },
+            {
+              "iteration": 2,
+              "transactions_per_second": 44063.065507,
+              "latency_mean_ms": 0.089,
+              "latency_p95_sampled_ms": 0.358,
+              "latency_p99_sampled_ms": 0.552,
+              "latency_sample_count": 264631,
+              "transactions": 2643704,
+              "stats_before": "9271568|62431284|193256.831|4001.388\n",
+              "stats_after": "13214973|71707838|293707.141|4001.388\n"
+            },
+            {
+              "iteration": 3,
+              "transactions_per_second": 45229.505201,
+              "latency_mean_ms": 0.087,
+              "latency_p95_sampled_ms": 0.348,
+              "latency_p99_sampled_ms": 0.548,
+              "latency_sample_count": 271557,
+              "transactions": 2713696,
+              "stats_before": "13215039|71708018|293709.56|4001.388\n",
+              "stats_after": "17276226|81216750|394024.205|4001.388\n"
+            }
+          ],
+          "latency_p95_sampled_ms_mean": 0.3443333333333333
+        }
+      },
+      "rocksdb": {
+        "readrandom": {
+          "throughput": {
+            "mean": 49847.333333333336,
+            "stddev": 682.0625582256611
+          },
+          "iterations": [
+            {
+              "iteration": 1,
+              "operations_per_second": 50524.0,
+              "micros_per_operation_reported": 39.584,
+              "database_sst_bytes": 6337533752,
+              "free_disk_bytes": 248918966272,
+              "latency_p99_by_operation_us": {
+                "read": 146.24
+              }
+            },
+            {
+              "iteration": 2,
+              "operations_per_second": 49858.0,
+              "micros_per_operation_reported": 40.113,
+              "database_sst_bytes": 6337533752,
+              "free_disk_bytes": 248918822912,
+              "latency_p99_by_operation_us": {
+                "read": 145.16
+              }
+            },
+            {
+              "iteration": 3,
+              "operations_per_second": 49160.0,
+              "micros_per_operation_reported": 40.682,
+              "database_sst_bytes": 6337533752,
+              "free_disk_bytes": 248918675456,
+              "latency_p99_by_operation_us": {
+                "read": 142.94
+              }
+            }
+          ],
+          "latency_p99_us_mean_by_operation": {
+            "read": 144.78
+          }
+        },
+        "overwrite": {
+          "throughput": {
+            "mean": 6135.333333333333,
+            "stddev": 13.316656236958785
+          },
+          "iterations": [
+            {
+              "iteration": 1,
+              "operations_per_second": 6120.0,
+              "micros_per_operation_reported": 163.386,
+              "database_sst_bytes": 6659624775,
+              "free_disk_bytes": 248537014272,
+              "latency_p99_by_operation_us": {
+                "write": 247.12
+              }
+            },
+            {
+              "iteration": 2,
+              "operations_per_second": 6142.0,
+              "micros_per_operation_reported": 162.802,
+              "database_sst_bytes": 6879326398,
+              "free_disk_bytes": 248315752448,
+              "latency_p99_by_operation_us": {
+                "write": 247.28
+              }
+            },
+            {
+              "iteration": 3,
+              "operations_per_second": 6144.0,
+              "micros_per_operation_reported": 162.76,
+              "database_sst_bytes": 6962530296,
+              "free_disk_bytes": 248232235008,
+              "latency_p99_by_operation_us": {
+                "write": 247.17
+              }
+            }
+          ],
+          "latency_p99_us_mean_by_operation": {
+            "write": 247.19
+          }
+        },
+        "readrandomwriterandom": {
+          "throughput": {
+            "mean": 32846.666666666664,
+            "stddev": 197.92506999704037
+          },
+          "iterations": [
+            {
+              "iteration": 1,
+              "operations_per_second": 32889.0,
+              "micros_per_operation_reported": 60.808,
+              "database_sst_bytes": 6893848119,
+              "free_disk_bytes": 248350203904,
+              "latency_p99_by_operation_us": {
+                "read": 164.81,
+                "write": 518.27
+              }
+            },
+            {
+              "iteration": 2,
+              "operations_per_second": 33020.0,
+              "micros_per_operation_reported": 60.566,
+              "database_sst_bytes": 6953758912,
+              "free_disk_bytes": 248289280000,
+              "latency_p99_by_operation_us": {
+                "read": 163.63,
+                "write": 521.71
+              }
+            },
+            {
+              "iteration": 3,
+              "operations_per_second": 32631.0,
+              "micros_per_operation_reported": 61.29,
+              "database_sst_bytes": 6965466012,
+              "free_disk_bytes": 248279871488,
+              "latency_p99_by_operation_us": {
+                "read": 163.8,
+                "write": 504.19
+              }
+            }
+          ],
+          "latency_p99_us_mean_by_operation": {
+            "read": 164.08,
+            "write": 514.7233333333334
+          }
+        }
+      }
+    }
+  },
+  "measurement_date": "2026-12-03",
+  "timezone": "America/Los_Angeles"
+}

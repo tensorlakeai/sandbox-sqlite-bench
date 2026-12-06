@@ -1,0 +1,21 @@
+{
+  "verified_against": [
+    "results/2026-12-03-databases/modal/run.json",
+    "results/2026-12-03-databases/daytona/run.json",
+    "results/2026-12-03-databases/e2b/run.json"
+  ],
+  "identical_command_count": 53,
+  "command_comparison": "All command labels and arguments match after replacing each data-directory prefix with <DATA>.",
+  "identical_fields": [
+    "config",
+    "software",
+    "binary_hashes",
+    "postgres_settings"
+  ],
+  "guest_source_identical_to": "database_benchmarks/guest.py",
+  "guest_sha256": "1ca51994afb6690dad818223c3f1a6306ede690f0f1209a14b9ee0041f9c2e6b",
+  "tools_sha256": "96aeb782ed01a6c1c4f20a961ea30b9160bb81f185c14c7d1aaaa027050d4d2f",
+  "guest_source_compared_with": "results/2026-12-03-databases/guest_at_run.py",
+  "compared_guest_sha256": "15cb8a0e9f42759813ea5328fb1b9c1488924030eeeca3ef90d0cb076f50d9d9",
+  "guest_source_comparison": "Only the RocksDB percentile-result parsing block differs. Setup and workload code outside that block and every benchmark execution call are identical."
+}

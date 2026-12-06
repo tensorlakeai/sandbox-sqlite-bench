@@ -1,10 +1,14 @@
 # Sandbox File System I/O Benchmarks
 
-Benchmarks SQLite performance across five sandbox providers: **Tensorlake**, **Vercel**, **Daytona**, **E2B**, and **Modal**.
+**December 3, 2026**
 
-All sandboxes were configured with **2 vCPUs and ~4 GB RAM**. Each benchmark was run **3 times**, reporting mean +/- standard deviation.
+Benchmarks SQLite performance across four sandbox providers: **Tensorlake**, **Daytona VM**, **Modal VM**, and **E2B**.
 
-![SQLite Benchmark Results](benchmark_chart.png)
+All sandboxes were configured with **2 vCPUs and 4 GiB RAM**. Each benchmark was run **3 times** within one fresh VM per provider, reporting mean +/- standard deviation. The database is stored at `~/sqlite-bench/bench.db` in each guest user's home directory.
+
+![SQLite Benchmark Results — December 3, 2026](benchmark_chart.png)
+
+Additional workloads: [PostgreSQL and RocksDB VM benchmarks](database_benchmarks/README.md).
 
 ## What It Benchmarks
 
@@ -12,13 +16,13 @@ The benchmark script (`benchmark.py`) runs 11 SQLite operations with determinist
 
 | Mode | Description |
 |---|---|
-| **Default** | WAL mode, synchronous=NORMAL, 64MB cache, 60k rows (8.68 MB) |
+| **Default** | WAL mode, synchronous=NORMAL, ~64 MB cache, 60k rows (8.68 MB) |
 | **Fsync** | synchronous=FULL, DELETE journal mode, 25k rows (4.05 MB) |
-| **Large** | WAL mode, synchronous=NORMAL, 8MB cache, 250k rows (34.85 MB) |
+| **Large** | WAL mode, synchronous=NORMAL, ~8 MB cache, 250k rows (34.85 MB) |
 
 | Operation | Description |
 |---|---|
-| Sequential inserts | Single-row INSERTs in autocommit |
+| Sequential inserts | Single-row INSERTs, one commit after the loop |
 | Batch inserts | `executemany` INSERT |
 | SELECT COUNT(*) | Full table count |
 | Range queries | `WHERE value BETWEEN ? AND ?` with index |
@@ -28,44 +32,48 @@ The benchmark script (`benchmark.py`) runs 11 SQLite operations with determinist
 | Transaction inserts | INSERTs within explicit BEGIN/COMMIT |
 | Aggregates | AVG, MIN, MAX, SUM + GROUP BY |
 | Join query | Two-table JOIN with WHERE filter |
-| Concurrent reads | 4 threads x 500 range queries each (tests multi-core) |
+| Concurrent reads | 4 threads × 500 range queries each |
+
+Fsync mode commits batches, rather than syncing every row. Large mode exceeds SQLite's page cache but still fits in guest RAM.
 
 ## Results
+
+Providers are ranked by total time in each mode. **Lower times are better; higher reads q/s are better.** Reads q/s is the mean throughput across the three iterations.
 
 ### Default Mode (WAL, 60k rows, 8.68 MB)
 
 | Provider | Total Time | Concurrent Reads | Reads q/s |
 |---|---|---|---|
-| **Tensorlake** | **2.45s** +/- 0.04s | 1.17s | 1711 q/s |
-| **Vercel** | **3.00s** +/- 0.09s | 1.37s | 1465 q/s |
-| **E2B** | **3.92s** +/- 0.28s | 1.73s | 1175 q/s |
-| **Modal** | **4.66s** +/- 0.19s | 2.31s | 869 q/s |
-| **Daytona** | **5.51s** +/- 0.18s | 3.90s | 511 q/s |
+| **Tensorlake** | **2.18s** +/- 0.08s | 0.88s | 2283 q/s |
+| **Daytona VM** | **2.56s** +/- 0.09s | 1.36s | 1480 q/s |
+| **Modal VM** | **2.83s** +/- 0.15s | 1.59s | 1264 q/s |
+| **E2B** | **4.50s** +/- 0.05s | 1.64s | 1220 q/s |
+
+Relative speed (longer is faster):
 
 ```
-Tensorlake  ██████████████████████████████  2.45s
-Vercel      ████████████████████████        3.00s
-E2B         █████████████████████           3.92s
-Modal       ███████████████████             4.66s
-Daytona     █████████████                   5.51s
+Tensorlake  ██████████████████████████████  2.18s
+Daytona VM  ██████████████████████████      2.56s
+Modal VM    ███████████████████████         2.83s
+E2B         ███████████████                 4.50s
 ```
 
 <details>
 <summary>Detailed breakdown (seconds)</summary>
 
-| Benchmark | Tensorlake | Vercel | Daytona | E2B | Modal |
-|---|---|---|---|---|---|
-| Sequential inserts | 0.0498 | 0.0635 | 0.0577 | 0.0808 | 0.0913 |
-| Batch inserts | 0.2514 | 0.3115 | 0.2957 | 0.3868 | 0.4756 |
-| SELECT COUNT(*) | 0.0001 | 0.0001 | 0.0001 | 0.0001 | 0.0001 |
-| Range queries | 0.1018 | 0.1286 | 0.0946 | 0.1615 | 0.1473 |
-| LIKE queries | 0.8154 | 1.0524 | 1.0858 | 1.4749 | 1.5034 |
-| Updates | 0.0123 | 0.0153 | 0.0147 | 0.0184 | 0.0263 |
-| Deletes | 0.0050 | 0.0060 | 0.0068 | 0.0071 | 0.0157 |
-| Transaction inserts | 0.0246 | 0.0337 | 0.0385 | 0.0381 | 0.0577 |
-| Aggregates | 0.0147 | 0.0207 | 0.0159 | 0.0222 | 0.0229 |
-| Join query | 0.0014 | 0.0021 | 0.0017 | 0.0027 | 0.0021 |
-| Concurrent reads | 1.1711 | 1.3680 | 3.8962 | 1.7317 | 2.3127 |
+| Benchmark | Tensorlake | Daytona VM | Modal VM | E2B |
+|---|---|---|---|---|
+| Sequential inserts | 0.0492 | 0.0433 | 0.0446 | 0.0840 |
+| Batch inserts | 0.2523 | 0.2229 | 0.2363 | 0.4100 |
+| SELECT COUNT(*) | 0.0001 | 0.0001 | 0.0001 | 0.0002 |
+| Range queries | 0.1095 | 0.0875 | 0.0868 | 0.1857 |
+| LIKE queries | 0.8337 | 0.7980 | 0.8162 | 2.0756 |
+| Updates | 0.0115 | 0.0115 | 0.0115 | 0.0202 |
+| Deletes | 0.0044 | 0.0044 | 0.0048 | 0.0082 |
+| Transaction inserts | 0.0267 | 0.0239 | 0.0256 | 0.0519 |
+| Aggregates | 0.0139 | 0.0126 | 0.0116 | 0.0224 |
+| Join query | 0.0013 | 0.0016 | 0.0014 | 0.0030 |
+| Concurrent reads | 0.8797 | 1.3551 | 1.5903 | 1.6396 |
 
 </details>
 
@@ -73,154 +81,138 @@ Daytona     █████████████                   5.51s
 
 | Provider | Total Time | Concurrent Reads | Reads q/s |
 |---|---|---|---|
-| **Tensorlake** | **1.64s** +/- 0.20s | 1.31s | 1558 q/s |
-| **Vercel** | **2.05s** +/- 0.11s | 1.61s | 1242 q/s |
-| **E2B** | **2.17s** +/- 0.66s | 1.58s | 1175 q/s |
-| **Modal** | **2.43s** +/- 0.11s | 1.79s | 1120 q/s |
-| **Daytona** | **4.75s** +/- 0.90s | 4.33s | 475 q/s |
+| **Tensorlake** | **1.17s** +/- 0.06s | 0.83s | 2429 q/s |
+| **Daytona VM** | **1.35s** +/- 0.15s | 1.04s | 1955 q/s |
+| **Modal VM** | **1.47s** +/- 0.08s | 1.15s | 1751 q/s |
+| **E2B** | **2.80s** +/- 0.79s | 2.16s | 1005 q/s |
+
+Relative speed (longer is faster):
 
 ```
-Tensorlake  ██████████████████████████████  1.64s
-Vercel      ██████████████████████████      2.05s
-E2B         █████████████████████████       2.17s
-Modal       ████████████████████████        2.43s
-Daytona     ██████████                      4.75s
+Tensorlake  ██████████████████████████████  1.17s
+Daytona VM  ██████████████████████████      1.35s
+Modal VM    ████████████████████████        1.47s
+E2B         █████████████                   2.80s
 ```
 
 <details>
 <summary>Detailed breakdown (seconds)</summary>
 
-| Benchmark | Tensorlake | Vercel | Daytona | E2B | Modal |
-|---|---|---|---|---|---|
-| Sequential inserts | 0.0244 | 0.0323 | 0.0407 | 0.0410 | 0.0465 |
-| Batch inserts | 0.0901 | 0.1180 | 0.1118 | 0.1502 | 0.1709 |
-| SELECT COUNT(*) | 0.0000 | 0.0001 | 0.0001 | 0.0001 | 0.0002 |
-| Range queries | 0.0472 | 0.0604 | 0.0451 | 0.0896 | 0.0832 |
-| LIKE queries | 0.1353 | 0.1739 | 0.1757 | 0.2437 | 0.2543 |
-| Updates | 0.0047 | 0.0080 | 0.0089 | 0.0075 | 0.0138 |
-| Deletes | 0.0023 | 0.0055 | 0.0075 | 0.0044 | 0.0116 |
-| Transaction inserts | 0.0215 | 0.0294 | 0.0272 | 0.0390 | 0.0435 |
-| Aggregates | 0.0065 | 0.0092 | 0.0069 | 0.0101 | 0.0102 |
-| Join query | 0.0014 | 0.0019 | 0.0017 | 0.0025 | 0.0026 |
-| Concurrent reads | 1.3054 | 1.6145 | 4.3252 | 1.5774 | 1.7909 |
+| Benchmark | Tensorlake | Daytona VM | Modal VM | E2B |
+|---|---|---|---|---|
+| Sequential inserts | 0.0255 | 0.0229 | 0.0226 | 0.0452 |
+| Batch inserts | 0.0919 | 0.0860 | 0.0864 | 0.1712 |
+| SELECT COUNT(*) | 0.0000 | 0.0001 | 0.0000 | 0.0001 |
+| Range queries | 0.0464 | 0.0410 | 0.0446 | 0.0873 |
+| LIKE queries | 0.1390 | 0.1283 | 0.1302 | 0.2618 |
+| Updates | 0.0060 | 0.0060 | 0.0064 | 0.0113 |
+| Deletes | 0.0041 | 0.0041 | 0.0049 | 0.0084 |
+| Transaction inserts | 0.0230 | 0.0206 | 0.0211 | 0.0431 |
+| Aggregates | 0.0064 | 0.0053 | 0.0056 | 0.0103 |
+| Join query | 0.0014 | 0.0014 | 0.0014 | 0.0031 |
+| Concurrent reads | 0.8270 | 1.0377 | 1.1466 | 2.1582 |
 
 </details>
 
-### Large Mode (WAL, 250k rows, 34.85 MB, 8MB cache)
+### Large Mode (WAL, 250k rows, 34.85 MB, ~8 MB cache)
 
 | Provider | Total Time | Concurrent Reads | Reads q/s |
 |---|---|---|---|
-| **Tensorlake** | **9.45s** +/- 0.10s | 1.20s | 1681 q/s |
-| **Vercel** | **11.97s** +/- 0.05s | 1.20s | 1666 q/s |
-| **E2B** | **15.69s** +/- 0.63s | 1.63s | 1273 q/s |
-| **Daytona** | **16.69s** +/- 0.88s | 4.05s | 509 q/s |
-| **Modal** | **63.55s** +/- 0.36s | 19.72s | 101 q/s |
+| **Daytona VM** | **8.75s** +/- 0.17s | 1.50s | 1331 q/s |
+| **Tensorlake** | **9.39s** +/- 0.07s | 1.03s | 1937 q/s |
+| **Modal VM** | **10.42s** +/- 0.09s | 1.69s | 1183 q/s |
+| **E2B** | **19.16s** +/- 0.45s | 1.66s | 1202 q/s |
+
+Relative speed (longer is faster):
 
 ```
-Tensorlake  ██████████████████████████████  9.45s
-Vercel      ███████████████████████         11.97s
-E2B         ██████████████████              15.69s
-Daytona     █████████████████               16.69s
-Modal       ████                            63.55s
+Daytona VM  ██████████████████████████████  8.75s
+Tensorlake  ████████████████████████████    9.39s
+Modal VM    █████████████████████████       10.42s
+E2B         ██████████████                  19.16s
 ```
 
 <details>
 <summary>Detailed breakdown (seconds)</summary>
 
-| Benchmark | Tensorlake | Vercel | Daytona | E2B | Modal |
-|---|---|---|---|---|---|
-| Sequential inserts | 0.2608 | 0.3523 | 0.3175 | 0.4267 | 0.6368 |
-| Batch inserts | 1.0235 | 1.2737 | 1.2111 | 1.6318 | 2.8765 |
-| SELECT COUNT(*) | 0.0001 | 0.0004 | 0.0003 | 0.0004 | 0.0007 |
-| Range queries | 0.3102 | 0.4084 | 0.4263 | 0.4842 | 1.5284 |
-| LIKE queries | 6.4741 | 8.4868 | 10.4028 | 11.2522 | 38.0541 |
-| Updates | 0.0368 | 0.0466 | 0.0579 | 0.0458 | 0.1492 |
-| Deletes | 0.0243 | 0.0403 | 0.0657 | 0.0310 | 0.1553 |
-| Transaction inserts | 0.0491 | 0.0687 | 0.0733 | 0.0829 | 0.1661 |
-| Aggregates | 0.0747 | 0.0835 | 0.0777 | 0.1036 | 0.2524 |
-| Join query | 0.0020 | 0.0033 | 0.0032 | 0.0038 | 0.0107 |
-| Concurrent reads | 1.1965 | 1.2016 | 4.0498 | 1.6261 | 19.7180 |
+| Benchmark | Tensorlake | Daytona VM | Modal VM | E2B |
+|---|---|---|---|---|
+| Sequential inserts | 0.2598 | 0.2348 | 0.2399 | 0.4831 |
+| Batch inserts | 1.0357 | 0.9171 | 0.9524 | 1.8612 |
+| SELECT COUNT(*) | 0.0001 | 0.0003 | 0.0003 | 0.0004 |
+| Range queries | 0.3118 | 0.2694 | 0.3042 | 0.6149 |
+| LIKE queries | 6.5486 | 5.6551 | 7.0456 | 14.1323 |
+| Updates | 0.0401 | 0.0340 | 0.0361 | 0.0807 |
+| Deletes | 0.0355 | 0.0269 | 0.0360 | 0.0810 |
+| Transaction inserts | 0.0564 | 0.0518 | 0.0527 | 0.1216 |
+| Aggregates | 0.0663 | 0.0538 | 0.0573 | 0.1113 |
+| Join query | 0.0019 | 0.0020 | 0.0020 | 0.0044 |
+| Concurrent reads | 1.0350 | 1.5047 | 1.6903 | 1.6648 |
 
 </details>
 
 ### Key Observations
 
-- **Tensorlake wins all three modes**, consistently fastest across every dataset size and configuration.
-- **Vercel is a solid second place** overall, with tight competition from E2B in fsync mode.
-- **Daytona concurrent reads are 3-4x slower** than every other provider across all modes. This is the single biggest performance differentiator -- Daytona's single-threaded operations are competitive, but multi-threaded reads expose a bottleneck.
-- **Modal's large mode performance collapsed** -- 6.7x slower than Tensorlake (63.55s vs 9.45s). LIKE queries took 38s (vs 6.5s on Tensorlake) and concurrent reads hit only 101 q/s. Modal uses SQLite 3.40.1 (oldest in the set), which may explain the degradation at scale. Default and fsync modes were mid-pack.
-- LIKE queries (full table scans) dominate total time in all modes, especially at the large scale where they account for 60-70% of runtime.
+- **Tensorlake wins default and fsync modes**, at 2.18s and 1.17s respectively.
+- **Daytona VM wins large mode**, at 8.75s versus Tensorlake's 9.39s — about 7% less time.
+- **Tensorlake has the highest concurrent-read throughput in all three modes**, at 2,283, 2,429, and 1,937 queries/sec.
+- **LIKE queries dominate large mode**, accounting for 65–74% of total runtime across providers.
 
 ### Environment
 
-| | Tensorlake | Vercel | Daytona | E2B | Modal |
-|---|---|---|---|---|---|
-| Python | 3.12.3 | 3.13.1 | 3.13.12 | 3.13.12 | 3.13.3 |
-| SQLite | 3.45.1 | 3.51.1 | 3.46.1 | 3.46.1 | 3.40.1 |
-| vCPUs (verified) | 2 | 2 | 2 (cgroup) | 2 | 2 |
-| Memory (verified) | 3.9 GB | 4.3 GB | 4.0 GB (cgroup) | 3.9 GB | ~1 TB (host) |
+| | Tensorlake | Daytona VM | Modal VM | E2B |
+|---|---|---|---|---|
+| Python | 3.12.3 | 3.13.18 | 3.13.18 | 3.13.12 |
+| SQLite | 3.45.1 | 3.46.1 | 3.46.1 | 3.46.1 |
+| vCPUs (verified) | 2 | 2 | 2 | 2 |
+| Guest RAM (MiB) | 3901 | 3934 | 3924 | 3940 |
+
+Modal explicitly used `runtime="vm"`; Daytona used its v2 Linux VM runtime. Tensorlake and E2B also ran in VMs.
+
+These results cover three repetitions in one VM per provider, with different CPU models and software versions. Totals sum the operation timers and exclude setup. All four runs overlapped on December 3, Pacific time; raw timestamps are recorded in UTC. See the [run data](results/2026-12-03/runs.json) for full environment details.
 
 ## Running the Benchmarks
 
 ### Prerequisites
 
-For the Node provider CLIs, use Node.js 22+ and pnpm 11.28.5. Install the
-locked tools and add their executables to this shell's PATH:
+Install `tl` and authenticate Tensorlake, configure a Modal profile, and authenticate the E2B CLI. E2B needs a template with 2 vCPUs and 4096 MiB RAM. Daytona needs an active v2 API key stored outside the repository.
 
 ```bash
-npm install --global --ignore-scripts pnpm@11.28.5
-pnpm --dir tools install --frozen-lockfile --ignore-scripts
-export PATH="$PWD/tools/node_modules/.bin:$PATH"
-```
-
-The tools use a strict 24-hour registry release delay, required timestamps and
-disabled install hooks. Then authenticate each provider's CLI:
-
-| Provider | Install | Auth |
-|---|---|---|
-| Tensorlake | `pip install tensorlake` (into `/tmp/venv`) | `tensorlake login` |
-| Vercel | Locked `tools/` project above | `sandbox login` |
-| Daytona | `brew install daytonaio/cli/daytona` | `daytona login` |
-| E2B | Locked `@e2b/cli` in `tools/` above | `e2b auth login` |
-| Modal | `pip install modal` | `modal token set` |
-
-E2B requires building a template to configure CPU and memory:
-
-```bash
-mkdir /tmp/e2b-template
-echo 'FROM python:3.13-slim' > /tmp/e2b-template/Dockerfile
-cd /tmp/e2b-template
-e2b template create bench-2cpu-4gb \
-  --dockerfile Dockerfile \
-  --cpu-count 2 \
-  --memory-mb 4096
+uv venv --python 3.12 .venv
+uv pip install --python .venv/bin/python modal==1.7.0 e2b==2.67.1 daytona==2.8.0
 ```
 
 ### Usage
 
+Use a fresh output directory for each campaign. Each command runs all three modes and cleans up its VM afterward.
+
 ```bash
-# Run all providers, all modes (default + fsync + large)
-python run_benchmarks.py
-
-# Run specific providers
-python run_benchmarks.py tensorlake vercel
-
-# Use a custom E2B template
-python run_benchmarks.py e2b --e2b-template bench-2cpu-4gb
+.venv/bin/python run_vm_benchmarks.py tensorlake --output results/new-campaign
+.venv/bin/python run_vm_benchmarks.py modal --output results/new-campaign
+.venv/bin/python run_vm_benchmarks.py e2b --output results/new-campaign \
+  --e2b-template bench-2cpu-4gb
+.venv/bin/python run_vm_benchmarks.py daytona --output results/new-campaign \
+  --daytona-credentials-file ~/.api_keys
 ```
 
 ### Provider Notes
 
-- **Vercel**: Python runtime does not include the native `_sqlite3` C extension. The runner installs `pysqlite3-binary` automatically.
-- **Daytona**: Using `--class small` locks you to a snapshot with fixed 1 vCPU. To get custom resources, use `--cpu`/`--memory` with `-f Dockerfile` instead. `nproc` reports host CPUs, but cgroup enforces the requested limit.
-- **E2B**: CPU and memory cannot be set at sandbox creation time. You must build a custom template with `e2b template create --cpu-count N --memory-mb N`.
-- **Modal**: Python SDK (not CLI). Sandboxes are created via `modal.Sandbox.create()`. Requires `pip install modal` and `modal token set`. Memory reports ~1 TB as it sees the host; actual sandbox allocation may differ.
+- **Tensorlake**: Uses the default Ubuntu image.
+- **Daytona VM**: Uses a registered `python:3.13-slim` image in Ashburn. One Daytona core exposes two guest vCPUs. The credentials file may contain a `DAYTONA_API_KEY` assignment; it is read without executing the file.
+- **Modal VM**: Uses the Python SDK with `runtime="vm"` and CPU/memory caps.
+- **E2B**: Uses the existing `bench-2cpu-4gb` template. The runner verifies its resource allocation.
+
+To regenerate the chart from the committed data:
+
+```bash
+uv run --with matplotlib==3.11.2 python render_chart.py
+```
 
 ### Files
 
-```
-benchmark.py          # SQLite benchmark (runs inside sandboxes)
-run_benchmarks.py     # Orchestrator: create, copy, run, collect, cleanup
-results/
-  results.json        # Benchmark results (2 vCPU / 4 GB, March 17 2026)
-```
+- [benchmark.py](benchmark.py): SQLite workload, unchanged from the March benchmark.
+- [run_vm_benchmarks.py](run_vm_benchmarks.py): Current four-provider VM runner. `run_benchmarks.py` is the legacy March runner.
+- [results/results.json](results/results.json): Current totals and operation means.
+- [results/2026-12-03/runs.json](results/2026-12-03/runs.json): All 36 measured iterations and environment details.
+- [Earlier temporary-path runs](results/2026-12-03/tmp-path-runs.json): Supplemental data, excluded from the results above. E2B's `/tmp` used tmpfs; all results above use the guest user's home directory.
+- [March 17, 2026 report](results/2026-03-17/README.md): Original report, chart, and data. Vercel was not rerun in this campaign.

@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+# Local execution transcripts; publish the measured values in results/results.json
+# and the accepted per-iteration data in results/2026-12-03/runs.json.
+results/2026-12-03-vms*/
+results/database-local/
