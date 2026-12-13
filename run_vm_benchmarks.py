@@ -246,11 +246,7 @@ class Provider:
                 api_key=api_key,
                 api_url=control_url,
                 domain=domain,
-                metadata={
-                    "benchmark": unique_name,
-                    "lane": "listings",
-                    "task": "bench-sub-1",
-                },
+                metadata={"benchmark": unique_name},
                 request_timeout=60,
             )
             self.id = self.sandbox.sandbox_id
@@ -395,7 +391,7 @@ class Provider:
         if self.name in ("e2b", "bead"):
             killed = self.sandbox.kill(request_timeout=60)
             if not killed:
-                raise RuntimeError("E2B kill was not acknowledged")
+                raise RuntimeError(f"{self.name} sandbox deletion was not acknowledged")
             return "Kill acknowledged"
         self.client.v2.delete(self.sandbox, timeout=60)
         self.client.close()
