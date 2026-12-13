@@ -12,6 +12,7 @@ import contextlib
 import hashlib
 import importlib.metadata
 import json
+import os
 import re
 import shlex
 import signal
@@ -231,6 +232,33 @@ class Provider:
             }
             if (info.cpu_count, info.memory_mb) != (2, 4096):
                 raise RuntimeError("E2B template must provide 2 CPUs and 4096 MiB")
+        elif self.name == "bead":
+            from e2b import Sandbox
+
+            api_key = os.environ.get("BEAD_API_KEY")
+            if not api_key:
+                raise RuntimeError("BEAD_API_KEY is required for bead runs")
+            domain = os.environ.get("BEAD_DOMAIN", "bead.run")
+            control_url = os.environ.get("BEAD_CONTROL_URL", f"https://api.{domain}")
+            self.sandbox = Sandbox.create(
+                self.args.bead_template,
+                timeout=vm_timeout,
+                api_key=api_key,
+                api_url=control_url,
+                domain=domain,
+                metadata={"benchmark": unique_name},
+                request_timeout=60,
+            )
+            self.id = self.sandbox.sandbox_id
+            info = self.sandbox.get_info()
+            self.details = {
+                "template": info.template_id,
+                "cpu_count": info.cpu_count,
+                "memory_mb": info.memory_mb,
+                "runtime": "Firecracker VM",
+            }
+            if (info.cpu_count, info.memory_mb) != (2, 4096):
+                raise RuntimeError("bead template must provide 2 CPUs and 4096 MiB")
         elif self.name == "daytona":
             from daytona import Daytona, DaytonaConfig
             from daytona.v2 import Resources
@@ -299,7 +327,7 @@ class Provider:
             self.sandbox.filesystem.write_text(
                 (ROOT / "benchmark.py").read_text(), REMOTE
             )
-        elif self.name == "e2b":
+        elif self.name in ("e2b", "bead"):
             self.sandbox.files.write(REMOTE, (ROOT / "benchmark.py").read_bytes())
         else:
             self.sandbox.fs.upload_file(ROOT / "benchmark.py", REMOTE)
@@ -334,7 +362,7 @@ class Provider:
             stdout, stderr = process.stdout.read(), process.stderr.read()
             process.wait()
             code = process.returncode
-        elif self.name == "e2b":
+        elif self.name in ("e2b", "bead"):
             process = self.sandbox.commands.run(
                 shlex.join(argv), timeout=600, request_timeout=620
             )
@@ -360,10 +388,10 @@ class Provider:
             if status is None:
                 raise RuntimeError("Modal termination was not confirmed")
             return f"Terminated; exit status {status}"
-        if self.name == "e2b":
+        if self.name in ("e2b", "bead"):
             killed = self.sandbox.kill(request_timeout=60)
             if not killed:
-                raise RuntimeError("E2B kill was not acknowledged")
+                raise RuntimeError(f"{self.name} sandbox deletion was not acknowledged")
             return "Kill acknowledged"
         self.client.v2.delete(self.sandbox, timeout=60)
         self.client.close()
@@ -496,7 +524,7 @@ def run(args: argparse.Namespace, name: str) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("provider", choices=("tensorlake", "modal", "e2b", "daytona"))
+    parser.add_argument("provider", choices=("tensorlake", "modal", "e2b", "bead", "daytona"))
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--iterations", type=int, default=3)
     parser.add_argument("--modes", nargs="+", choices=MODES, default=list(MODES))
@@ -511,6 +539,7 @@ def main() -> None:
     parser.add_argument("--modal-app", default="sqlite-vm-benchmark")
     parser.add_argument("--modal-region", default="us-east")
     parser.add_argument("--e2b-template", default="bench-2cpu-4gb")
+    parser.add_argument("--bead-template", default="base")
     parser.add_argument(
         "--e2b-config", type=Path, default=Path.home() / ".e2b/config.json"
     )
