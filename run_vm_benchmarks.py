@@ -12,6 +12,7 @@ import contextlib
 import hashlib
 import importlib.metadata
 import json
+import os
 import re
 import shlex
 import signal
@@ -234,10 +235,22 @@ class Provider:
         elif self.name == "bead":
             from e2b import Sandbox
 
+            api_key = os.environ.get("BEAD_API_KEY")
+            if not api_key:
+                raise RuntimeError("BEAD_API_KEY is required for bead runs")
+            domain = os.environ.get("BEAD_DOMAIN", "bead.run")
+            control_url = os.environ.get("BEAD_CONTROL_URL", f"https://api.{domain}")
             self.sandbox = Sandbox.create(
                 self.args.bead_template,
                 timeout=vm_timeout,
-                metadata={"benchmark": unique_name},
+                api_key=api_key,
+                api_url=control_url,
+                domain=domain,
+                metadata={
+                    "benchmark": unique_name,
+                    "lane": "listings",
+                    "task": "bench-sub-1",
+                },
                 request_timeout=60,
             )
             self.id = self.sandbox.sandbox_id
